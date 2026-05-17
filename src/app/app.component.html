@@ -1,0 +1,7 @@
+<main id="app">
+  <phaser-game [class.is-hidden]="!showPhaser"></phaser-game>
+  <section class="ui-layer" [class.is-mission]="showPhaser">
+    <router-outlet></router-outlet>
+  </section>
+  <app-loading-screen [visible]="showLoading"></app-loading-screen>
+</main>

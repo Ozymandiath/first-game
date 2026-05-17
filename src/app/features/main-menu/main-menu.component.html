@@ -1,0 +1,33 @@
+<section class="menu-page" *ngIf="vm$ | async as vm">
+  <div class="menu-bg">
+    <div class="fog layer-a"></div>
+    <div class="fog layer-b"></div>
+  </div>
+
+  <header class="menu-top">
+    <div class="left">
+      <app-hero-avatar></app-hero-avatar>
+      <app-currency-display></app-currency-display>
+    </div>
+    <button class="icon-btn" type="button" (click)="onOpenSettings()">
+      {{ 'ui.settings' | translate }}
+    </button>
+  </header>
+
+  <main class="menu-center">
+    <h1>{{ 'menu.title' | translate }}</h1>
+    <div class="actions">
+      <button class="primary" type="button" (click)="onPlay()">
+        {{ vm.playLabelKey | translate }}
+      </button>
+      <button type="button" (click)="onOpenMap()">{{ 'ui.map' | translate }}</button>
+      <button type="button" (click)="onOpenUpgrades()">{{ 'ui.upgrades' | translate }}</button>
+    </div>
+  </main>
+
+  <footer class="menu-bottom">
+    <button class="shop-btn" type="button" (click)="onOpenShop()">
+      {{ 'ui.shop' | translate }}
+    </button>
+  </footer>
+</section>

@@ -1,0 +1,82 @@
+{
+  "ancient_guardian": {
+    "type": "ancient_guardian",
+    "nameKey": "enemy.ancient_guardian.name",
+    "chapterId": 1,
+    "baseHp": 2500,
+    "damage": 35,
+    "moveSpeed": 0,
+    "defense": 20,
+    "isBoss": true,
+    "isMiniboss": false,
+    "isElite": false,
+    "spawnInvulnerabilityMs": 2000,
+    "drop": { "coinsMin": 400, "coinsMax": 600, "heartDropChance": 100, "expReward": 300 },
+    "visuals": {
+      "atlasKey": "ancient_guardian",
+      "idleAnimKey": "guardian_idle",
+      "runAnimKey": "guardian_walk",
+      "deathAnimKey": "guardian_death",
+      "hurtAnimKey": "guardian_hurt",
+      "scale": 2.8,
+      "hitboxSize": [160, 200],
+      "hurtFlashColor": 16737792,
+      "deathParticleColor": 8947200,
+      "hpBarColor": 2260992,
+      "showNameTag": true,
+      "nameTagKey": "enemy.ancient_guardian.name"
+    },
+    "attacks": [
+      { "attackId": "boss_root_burst", "type": "aoe", "damage": 30, "cooldownMs": 4000, "aoeRadius": 100, "statusEffect": { "type": "slow", "durationMs": 2000, "slowMultiplier": 0.5 }, "attackSfxKey": "sfx/boss_roar", "attackAnimKey": "guardian_root_burst", "stopsMovement": false, "attackDurationMs": 1500 },
+      { "attackId": "boss_seed_barrage", "type": "ranged", "damage": 25, "cooldownMs": 2500, "projectileSpeed": 240, "projectileType": "seed", "statusEffect": null, "attackSfxKey": "sfx/enemy_hit", "attackAnimKey": "guardian_seed_shot", "stopsMovement": false, "attackDurationMs": 800 },
+      { "attackId": "boss_root_spike", "type": "ranged", "damage": 40, "cooldownMs": 3000, "projectileSpeed": 320, "projectileType": "root_spike", "statusEffect": { "type": "knockback", "durationMs": 0, "knockbackForce": 200 }, "attackSfxKey": "sfx/boss_roar", "attackAnimKey": "guardian_spike_shot", "stopsMovement": false, "attackDurationMs": 700 },
+      { "attackId": "boss_berserk_stomp", "type": "aoe", "damage": 55, "cooldownMs": 3000, "aoeRadius": 160, "statusEffect": { "type": "knockback", "durationMs": 0, "knockbackForce": 280 }, "attackSfxKey": "sfx/boss_roar", "attackAnimKey": "guardian_berserk_stomp", "stopsMovement": true, "attackDurationMs": 1800 }
+    ],
+    "showBossHealthBar": true,
+    "bossHealthBarNameKey": "enemy.ancient_guardian.name",
+    "bossDeathAnimKey": "guardian_final_death",
+    "bossDeathDurationMs": 4000,
+    "phases": [
+      {
+        "phase": 1,
+        "hpThresholdPercent": 100,
+        "moveSpeedMultiplier": 0,
+        "damageMultiplier": 1,
+        "cooldownMultiplier": 1,
+        "availableAttackIds": ["boss_root_burst", "boss_seed_barrage"],
+        "hazardZones": null,
+        "phaseStartEventKey": "boss_phase_changed",
+        "phaseDialogTrigger": "boss_phase2",
+        "phaseTransitionAnimKey": "guardian_idle",
+        "phaseTransitionDurationMs": 0
+      },
+      {
+        "phase": 2,
+        "hpThresholdPercent": 50,
+        "moveSpeedMultiplier": 1,
+        "damageMultiplier": 1.25,
+        "cooldownMultiplier": 0.85,
+        "availableAttackIds": ["boss_root_burst", "boss_seed_barrage", "boss_root_spike"],
+        "hazardZones": { "zoneType": "spikes", "damagePerSecond": 15, "count": 4, "radius": 60, "placement": "random", "spriteKey": "hazard_spikes", "warningDurationMs": 800 },
+        "phaseStartEventKey": "boss_phase_changed",
+        "phaseDialogTrigger": "boss_phase2",
+        "phaseTransitionAnimKey": "guardian_phase2_roar",
+        "phaseTransitionDurationMs": 2000
+      },
+      {
+        "phase": 3,
+        "hpThresholdPercent": 20,
+        "moveSpeedMultiplier": 1.5,
+        "damageMultiplier": 1.5,
+        "cooldownMultiplier": 0.6,
+        "availableAttackIds": ["boss_seed_barrage", "boss_root_spike", "boss_berserk_stomp"],
+        "summonOnPhaseStart": [{ "enemyType": "corrupted_guardian", "count": 2 }],
+        "hazardZones": { "zoneType": "dark_pool", "damagePerSecond": 20, "count": 6, "radius": 50, "placement": "random", "spriteKey": "hazard_dark_pool", "warningDurationMs": 600 },
+        "phaseStartEventKey": "boss_phase_changed",
+        "phaseDialogTrigger": "boss_phase3",
+        "phaseTransitionAnimKey": "guardian_phase3_roar",
+        "phaseTransitionDurationMs": 1500
+      }
+    ]
+  }
+}

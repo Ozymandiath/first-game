@@ -1,0 +1,10 @@
+<section class="loading-overlay" *ngIf="visible">
+  <div class="loading-card">
+    <div class="loading-title">{{ 'loading.loading' | translate }}</div>
+    <div class="progress-track">
+      <div class="progress-fill" [style.width.%]="progress"></div>
+    </div>
+    <div class="progress-text">{{ progress }}%</div>
+    <p class="tip-text">{{ tips[currentTipIndex] | translate }}</p>
+  </div>
+</section>

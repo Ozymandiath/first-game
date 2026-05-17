@@ -1,0 +1,18 @@
+<section class="dialog-overlay" *ngIf="visible && sequence && currentLine">
+  <article class="dialog-card">
+    <header class="dialog-header">
+      <div class="speaker">{{ currentLine.speakerNameKey | translate }}</div>
+      <button *ngIf="canSkip" type="button" class="ghost-btn" (click)="skip()">
+        {{ 'ui.skip' | translate }}
+      </button>
+    </header>
+
+    <p class="dialog-text">{{ currentLine.textKey | translate }}</p>
+
+    <footer class="dialog-actions">
+      <button type="button" class="primary-btn" (click)="next()">
+        {{ isAutoAdvance ? ('ui.tap_to_continue' | translate) : ('ui.next' | translate) }}
+      </button>
+    </footer>
+  </article>
+</section>

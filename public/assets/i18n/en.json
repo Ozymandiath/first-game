@@ -1,0 +1,540 @@
+{
+    "character": {
+      "murlok": {
+        "name": "Murlok"
+      },
+      "oskar": {
+        "name": "Oskar"
+      },
+      "ancient_guardian": {
+        "name": "Ancient Guardian"
+      },
+      "narrator": {
+        "name": ""
+      }
+    },
+  
+    "cutscene": {
+      "intro": {
+        "title": "The Beginning",
+        "line1": "Long ago, the world was illuminated by the Heart of the World — an ancient crystal maintaining the balance between light and darkness.",
+        "line2": "But catastrophe struck. The Heart shattered. No one knows how — accident, betrayal, or something far more sinister.",
+        "line3": "Shards scattered across the world. Each one corrupts reality around it. Darkness consumes lands one region at a time.",
+        "murlok_line": "I am the last active Guardian. Which means — this is my mission."
+      },
+      "chapter1_end": {
+        "title": "Chapter 1 Complete",
+        "line1": "Light slowly returns to the forest. The trees calm down. Shadows dissolve like smoke.",
+        "oskar_line1": "Incredible... I thought this forest was lost forever. Thank you, Guardian.",
+        "murlok_line1": "One shard neutralized. Several more remain. This is only the beginning..."
+      }
+    },
+  
+    "chapter": {
+      "1": {
+        "name": "Shadowgrove Forest",
+        "subtitle": "Shadowgrove Forest",
+        "description": "An ancient forest plunged into darkness after a shard fell. Trees came alive, the forest folk mutated into shadow beasts.",
+        "shard_name": "Forest Shard"
+      },
+      "2": {
+        "name": "Lighthouse Ruins",
+        "subtitle": "Lighthouse Ruins",
+        "description": "Coming soon...",
+        "shard_name": "Sea Shard"
+      },
+      "3": {
+        "name": "Ashen Peaks",
+        "subtitle": "Ashen Peaks",
+        "description": "Coming soon...",
+        "shard_name": "Flame Shard"
+      },
+      "4": {
+        "name": "Frozen Archive",
+        "subtitle": "Frozen Archive",
+        "description": "Coming soon...",
+        "shard_name": "Memory Shard"
+      },
+      "5": {
+        "name": "Heart of the Abyss",
+        "subtitle": "Heart of the Abyss",
+        "description": "Coming soon...",
+        "shard_name": "Darkness Shard"
+      }
+    },
+  
+    "mission": {
+      "ch1_m1": {
+        "name": "First Trail",
+        "description": "Enter the forest and destroy waves of shadow beasts. Find traces of the shard."
+      },
+      "ch1_m2": {
+        "name": "Shadow Village",
+        "description": "Defend the center of an abandoned village from shadow villagers and find records about the Guardian's location."
+      },
+      "ch1_m3": {
+        "name": "Roots of Darkness",
+        "description": "Push through the pulsating roots of darkness and defeat the Corrupted Guardian."
+      },
+      "ch1_m4": {
+        "name": "The Trap",
+        "description": "The forest has awakened and attacks. Survive six waves of enhanced enemies and find the ancient altar."
+      },
+      "ch1_m5": {
+        "name": "Altar of Power",
+        "description": "Protect the altar from waves of enemies and receive the blessing of ancient spirits for the final battle."
+      },
+      "ch1_m6": {
+        "name": "Battle with the Ancient Guardian",
+        "description": "Face the colossal boss — the embodiment of the Shadow Forest's darkness."
+      },
+      "altar": {
+        "object_name": "Spirit Altar"
+      }
+    },
+  
+    "dialog": {
+      "ch1_m1": {
+        "intro": {
+          "oskar1": "Stop! You can't go in there! Three days ago the forest just... went dark. Everyone who entered never came back.",
+          "oskar2": "Do you hear those sounds? It used to be quiet here. Now something is... hunting in there.",
+          "murlok1": "That's exactly why I'm here, Oskar. Stay at the border. I'll handle this."
+        },
+        "outro": {
+          "murlok1": "The shard's trail leads deeper into the forest. The dark energy here is strong — the shard must be nearby.",
+          "murlok2": "I wonder what this place was like before all this... They say the forest folk lived peacefully. Sad."
+        }
+      },
+      "ch1_m2": {
+        "intro": {
+          "narrator1": "Murlok enters an abandoned village of the forest folk. The houses are empty. But faint whispers can be heard from somewhere...",
+          "murlok1": "Someone was here very recently. The coals in the hearths are still smoldering. Where did everyone go?"
+        },
+        "outro": {
+          "murlok1": "The diary says: 'The Guardian calls us deeper...' They didn't flee. They walked toward him. Under his influence.",
+          "murlok2": "I need to find this Guardian. And stop him before he spreads any further."
+        },
+        "ingame": {
+          "diary": "'The light vanished three days ago. We are changing. Cannot resist the voice. The Guardian calls us deeper into the forest... Forgive us.'"
+        }
+      },
+      "ch1_m3": {
+        "intro": {
+          "murlok1": "These roots... they pulse with dark energy. Like a circulatory system. Everything leads to one center.",
+          "murlok2": "So this is where the Guardian lives. I'll have to break through his defenses."
+        },
+        "outro": {
+          "murlok1": "The Corrupted Guardian is defeated. But that was just a sentry. The real Ancient Guardian lies ahead. I can feel his presence."
+        },
+        "ingame": {
+          "miniboss": "Now that's a specimen... This is no ordinary tree. This is something far greater. Be careful."
+        }
+      },
+      "ch1_m4": {
+        "intro": {
+          "murlok1": "The forest has sensed me. Everything is coming alive — roots, branches, the very ground. It's trying to stop me.",
+          "narrator1": "The path to the heart of the forest was a trap. Roots grow from the ground blocking retreat. The only way is forward."
+        },
+        "outro": {
+          "murlok1": "An altar... This isn't random. Someone or something left it here deliberately. Inscriptions in a forgotten language, but I can feel it — this is the key."
+        },
+        "ingame": {
+          "altar_discovered": "Wait. This altar... it's older than the forest itself. The spirits are saying something through it. I need to stop and read this."
+        }
+      },
+      "ch1_m5": {
+        "intro": {
+          "narrator1": "The spirits of the ancient forest — those who remember what the Guardian was before corruption — are ready to help. But first the altar must be protected.",
+          "murlok1": "Understood. I will protect the altar. Grant me the strength needed to defeat the Guardian."
+        },
+        "outro": {
+          "murlok1": "Blessing received. The spirits showed me the Guardian's weakness — the point where darkness entered him. That's where I need to strike.",
+          "murlok2": "Well then... Time to finish this. The Ancient Guardian is waiting."
+        },
+        "ingame": {
+          "blessing": "Warmth spreads through my entire body. The forest spirits are with me. Guardian, you've already lost before the battle began."
+        }
+      },
+      "ch1_m6": {
+        "intro": {
+          "murlok1": "So here you are. I've seen what you've done to this forest, to its people. This ends today.",
+          "guardian1": "Guardian... You came too late. The forest already belongs to the darkness. As will everything else... soon."
+        },
+        "outro": {
+          "narrator1": "The Heart of the World shard begins to glow with warm golden light. Murlok approaches and absorbs it into the crystal container. The forest slowly awakens.",
+          "murlok1": "Forgive them, Guardian. They are not to blame for what you became. Neither you nor the forest folk.",
+          "murlok2": "One shard collected. Looking at the map... ruins of some lighthouse on the coast. Well, there's no rest coming."
+        },
+        "ingame": {
+          "phase2": "You think being able to move changes anything?! Darkness knows no fatigue, Guardian!",
+          "phase3": "RAAAAGH! You dare come this far?! I will show you TRUE DARKNESS!",
+          "murlok_phase3": "Hold it together, Murlok. Just a little more. The forest spirits are with me."
+        }
+      }
+    },
+  
+    "weapon": {
+      "pistol": {
+        "name": "Pistol",
+        "description": "Fast single shots. A reliable starting weapon for any Guardian."
+      },
+      "staff": {
+        "name": "Staff",
+        "description": "Slow but powerful magical projectiles with a small explosion on impact."
+      },
+      "shotgun": {
+        "name": "Shotgun",
+        "description": "Fires two projectiles at an angle. Highly effective at close range."
+      },
+      "bow": {
+        "name": "Bow",
+        "description": "Very fast arrows that pierce the first enemy. Excellent range."
+      }
+    },
+  
+    "ability": {
+      "fireball": {
+        "name": "Fireball",
+        "description": "Launches a fiery projectile dealing area damage and igniting enemies."
+      },
+      "dash": {
+        "name": "Dash",
+        "description": "Instant forward dash damaging all enemies in the path. Knocks back opponents."
+      },
+      "ice_shield": {
+        "name": "Ice Shield",
+        "description": "Creates a shield that absorbs damage. When destroyed — freezes nearby enemies."
+      }
+    },
+  
+    "upgrade": {
+      "max_hp": {
+        "name": "Hardy Constitution",
+        "description": "Increases Murlok's maximum health pool."
+      },
+      "damage": {
+        "name": "Sharp Claws",
+        "description": "Increases base damage of all Murlok's attacks."
+      },
+      "attack_speed": {
+        "name": "Quick Hands",
+        "description": "Increases attack speed — shoot faster, deal more damage."
+      },
+      "crit_chance": {
+        "name": "Sharp Eye",
+        "description": "Increases the chance to land a critical hit."
+      },
+      "crit_multiplier": {
+        "name": "Crushing Blow",
+        "description": "Increases the damage multiplier of critical hits."
+      },
+      "move_speed": {
+        "name": "Cat's Agility",
+        "description": "Increases Murlok's movement speed across the arena."
+      },
+      "coin_radius": {
+        "name": "Greedy Paws",
+        "description": "Increases the radius of automatic coin pickup."
+      },
+      "coin_multiplier": {
+        "name": "Merchant's Luck",
+        "description": "Increases the amount of coins received from each kill."
+      }
+    },
+  
+    "run_upgrade": {
+    "run_damage_boost": {
+      "name": "Fury",
+      "description": "+15% to base attack damage in this mission.",
+      "stack_desc": "Stack {{count}}: +{{total}}% damage"
+    },
+    "run_attack_speed_boost": {
+      "name": "Battle Trance",
+      "description": "+10% to attack speed in this mission.",
+      "stack_desc": "Stack {{count}}: +{{total}}% attack speed"
+    },
+    "run_max_hp_boost": {
+      "name": "Vitality",
+      "description": "+1 to maximum health. Immediately restores 1 HP.",
+      "stack_desc": "Stack {{count}}: +{{total}} HP"
+    },
+    "run_move_speed_boost": {
+      "name": "Swiftness",
+      "description": "+12% to movement speed in this mission.",
+      "stack_desc": "Stack {{count}}: +{{total}}% movement speed"
+    },
+    "run_coin_radius_boost": {
+      "name": "Magnet",
+      "description": "Increases coin pickup radius by 40px.",
+      "stack_desc": "Stack {{count}}: +{{total}}px radius"
+    },
+    "run_crit_chance_boost": {
+      "name": "Keen Instinct",
+      "description": "+8% to critical hit chance in this mission.",
+      "stack_desc": "Stack {{count}}: +{{total}}% crit chance"
+    },
+    "run_double_shot": {
+      "name": "Double Shot",
+      "description": "Your attacks now fire an additional projectile.",
+      "stack_desc": "Stack {{count}}: +{{total}} extra projectiles"
+    },
+    "run_explosive_bullets": {
+      "name": "Explosive Rounds",
+      "description": "Killing an enemy causes a small explosion damaging nearby foes.",
+      "stack_desc": "Stack {{count}}: radius {{radius}}px, damage {{damage}}"
+    },
+    "run_vampirism": {
+      "name": "Vampirism",
+      "description": "Restores 1 HP with each enemy kill.",
+      "stack_desc": "Stack {{count}}: +{{total}} HP per kill"
+    },
+    "run_companion": {
+      "name": "Spirit Companion",
+      "description": "Summons a forest spirit that attacks nearby enemies alongside you."
+    }
+  },
+  
+    "skin": {
+      "default": {
+        "name": "Ginger Guardian",
+        "description": "The classic look of Murlok — a ginger cat-warrior of the Guardian order.",
+        "color": "Ginger"
+      },
+      "black_cat": {
+        "name": "Shadow Cat",
+        "description": "Black fur allows blending into the night. Purely cosmetic appearance.",
+        "color": "Black"
+      },
+      "white_cat": {
+        "name": "Snow Guardian",
+        "description": "Snow-white fur as a symbol of the Heart of the World's purity. Purely cosmetic.",
+        "color": "White"
+      },
+      "ninja_cat": {
+        "name": "Ninja Cat",
+        "description": "Scout's attire. Stealth brings fortune — coins find their way to your paws.",
+        "color": "Dark Blue",
+        "bonus": "+2% to coin multiplier"
+      },
+      "wizard_cat": {
+        "name": "Wizard Cat",
+        "description": "The archmage's robe enhances magical intuition. Critical strikes land more often.",
+        "color": "Purple",
+        "bonus": "+1% to critical hit chance"
+      }
+    },
+  
+    "enemy": {
+      "shadow_wolf": {
+        "name": "Shadow Wolf"
+      },
+      "shadow_crow": {
+        "name": "Shadow Crow"
+      },
+      "shadow_villager": {
+        "name": "Shadow Villager"
+      },
+      "tree_guardian": {
+        "name": "Tree Guardian"
+      },
+      "shadow_wolf_elite": {
+        "name": "Elder Shadow Wolf"
+      },
+      "shadow_villager_elite": {
+        "name": "Elder Shadow Villager"
+      },
+      "corrupted_guardian": {
+        "name": "Corrupted Guardian"
+      },
+      "ancient_guardian": {
+        "name": "Ancient Guardian"
+      }
+    },
+  
+    "ui": {
+      "play": "Play",
+      "continue": "Continue",
+      "map": "Map",
+      "upgrades": "Upgrades",
+      "shop": "Shop",
+      "settings": "Settings",
+      "back": "Back",
+      "close": "Close",
+      "confirm": "Confirm",
+      "cancel": "Cancel",
+      "skip": "Skip",
+      "next": "Next",
+      "start_mission": "Start Mission",
+      "next_mission": "Next Mission",
+      "retry": "Try Again",
+      "exit_to_menu": "Exit to Menu",
+      "save_and_exit": "Save & Exit",
+      "level_short": "Lv.",
+      "level": "Level",
+      "coins": "Coins",
+      "crystals": "Crystals",
+      "available": "Available",
+      "completed": "Completed",
+      "locked": "Locked",
+      "coming_soon": "Coming Soon...",
+      "max_level": "Max Level",
+      "buy": "Buy",
+      "equip": "Equip",
+      "equipped": "Equipped",
+      "owned": "Owned",
+      "upgrade": "Upgrade",
+      "recommended_level": "Recommended Level",
+      "cost": "Cost",
+      "free": "Free"
+    },
+  
+    "menu": {
+      "title": "Guardian Murlok",
+      "new_game": "New Game",
+      "world_map_title": "World Map",
+      "select_chapter": "Select Region",
+      "chapter_locked_hint": "Complete the previous chapter to unlock",
+      "mission_select_title": "Select Mission",
+      "recommended_level_hint": "Recommended level {{level}}",
+      "best_time": "Best Time",
+      "best_time_value": "{{minutes}}:{{seconds}}",
+      "not_completed": "Not Completed",
+      "reward": "Reward"
+    },
+  
+    "shop": {
+      "title": "Equipment",
+      "tab_weapons": "Weapons",
+      "tab_abilities": "Abilities",
+      "tab_skins": "Skins",
+      "weapon_stats": "Weapon Stats",
+      "ability_stats": "Ability Stats",
+      "damage": "Damage",
+      "attack_speed": "Attack Speed",
+      "range": "Range",
+      "cooldown": "Cooldown",
+      "current_level": "Level {{level}}",
+      "max_upgrade": "Maximum Upgrade",
+      "upgrade_to": "Upgrade to Lv. {{level}}",
+      "not_enough_coins": "Not enough coins",
+      "not_enough_crystals": "Not enough crystals",
+      "level_required": "Level {{level}} required",
+      "purchase_success": "Purchased!",
+      "equip_success": "Equipped!",
+      "upgrade_success": "Upgraded to level {{level}}!"
+    },
+  
+    "upgrades": {
+      "title": "Upgrades",
+      "category_survival": "Survival",
+      "category_combat": "Combat",
+      "category_mobility": "Mobility",
+      "category_economy": "Economy",
+      "current_value": "Current Value",
+      "next_value": "After Upgrade",
+      "purchase_upgrade": "Upgrade",
+      "max_level_reached": "Maximum level reached"
+    },
+  
+    "hud": {
+      "wave": "Wave",
+      "wave_display": "{{current}}/{{total}}",
+      "wave_announce": "WAVE {{number}}",
+      "boss_incoming": "BOSS INCOMING!",
+      "boss_wave": "BOSS",
+      "wave_complete": "Wave cleared!",
+      "mission_complete": "Mission Complete!",
+      "survival_timer": "Survive: {{seconds}}s",
+      "defense_object_hp": "{{name}}: {{hp}}/{{maxHp}}",
+      "ability_ready": "Ready",
+      "coins_collected": "Coins: {{amount}}",
+      "choose_upgrade": "Choose an Upgrade",
+      "upgrade_rarity_common": "Common",
+      "upgrade_rarity_rare": "Rare",
+      "upgrade_rarity_epic": "Epic"
+    },
+  
+    "pause": {
+      "title": "Paused",
+      "resume": "Resume",
+      "settings": "Settings",
+      "surrender": "Surrender",
+      "exit_to_menu": "Exit to Menu",
+      "surrender_confirm": "Surrender and receive partial reward?",
+      "exit_confirm": "Exit to menu? Mission progress will not be saved."
+    },
+  
+    "victory": {
+      "title": "VICTORY!",
+      "mission_complete": "MISSION COMPLETE!",
+      "chapter_complete": "CHAPTER COMPLETE!",
+      "stats_enemies_killed": "Enemies Defeated",
+      "stats_coins_collected": "Coins Collected",
+      "stats_time": "Time",
+      "rewards": "Rewards",
+      "coins_earned": "+{{amount}} coins",
+      "exp_earned": "+{{amount}} exp",
+      "level_up": "LEVEL UP! Now level {{level}}",
+      "double_reward": "Double Reward",
+      "double_reward_hint": "Watch an ad to receive x2 coins",
+      "first_completion_bonus": "First Completion!",
+      "chapter_reward": "Chapter Bonus"
+    },
+  
+    "defeat": {
+      "title": "DEFEAT",
+      "subtitle": "YOU FELL IN BATTLE",
+      "waves_completed": "Waves completed: {{completed}} of {{total}}",
+      "enemies_killed": "Enemies Defeated",
+      "coins_saved": "Coins Saved",
+      "consolation_exp": "+{{amount}} exp (30%)",
+      "revive": "Revive",
+      "revive_hint": "Watch an ad to revive with 50% HP",
+      "try_again": "Try Again",
+      "reason_hero_death": "The hero fell in battle",
+      "reason_defense_destroyed": "The altar was destroyed"
+    },
+  
+    "settings": {
+      "title": "Settings",
+      "sound_volume": "Sound Effects",
+      "music_volume": "Music",
+      "language": "Language",
+      "controls": "Controls",
+      "auto_attack": "Auto Attack",
+      "auto_attack_on": "Enabled",
+      "auto_attack_off": "Disabled",
+      "controls_pc": "Controls (PC)",
+      "controls_move": "Move: WASD / Arrow Keys",
+      "controls_aim": "Aim: Mouse",
+      "controls_attack": "Attack: LMB",
+      "controls_ability1": "Ability 1: Q",
+      "controls_ability2": "Ability 2: E",
+      "controls_interact": "Interact: RMB",
+      "controls_pause": "Pause: Escape",
+      "language_ru": "Русский",
+      "language_en": "English"
+    },
+  
+    "loading": {
+      "tip_1": "Tip: Use the dash to avoid dangerous attacks.",
+      "tip_2": "Tip: Coins are never lost on defeat — they're already yours.",
+      "tip_3": "Tip: Upgrading movement speed can save your life more than once.",
+      "tip_4": "Tip: Epic upgrades are rare, but they completely change your playstyle.",
+      "tip_5": "Tip: The spirit companion attacks automatically — take it into tough missions.",
+      "tip_6": "Tip: The Altar blessing reduces the Ancient Guardian's HP by 15% immediately.",
+      "tip_7": "Tip: Shadow crows fly over obstacles — keep your distance.",
+      "tip_8": "Tip: Tree guardians stand still — use cover to avoid their shots.",
+      "loading": "Loading..."
+    },
+  
+    "errors": {
+      "not_enough_coins": "Not enough coins",
+      "not_enough_crystals": "Not enough crystals",
+      "already_owned": "Already owned",
+      "already_equipped": "Already equipped",
+      "level_requirement_not_met": "Level {{level}} required",
+      "max_level_reached": "Maximum level reached",
+      "wrong_ability_slot": "This ability cannot be equipped in this slot"
+    }
+  }

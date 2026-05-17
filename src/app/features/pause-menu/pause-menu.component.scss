@@ -1,0 +1,67 @@
+.pause-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 600;
+  display: grid;
+  place-items: center;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(3px);
+  pointer-events: auto;
+}
+
+.pause-card {
+  width: min(420px, calc(100vw - 24px));
+  padding: 24px;
+  border-radius: 14px;
+  background: rgba(9, 12, 20, 0.97);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.5);
+  color: #fff;
+  text-align: center;
+}
+
+.pause-title {
+  margin: 0 0 12px;
+  font-size: 28px;
+  font-weight: 800;
+}
+
+.pause-text {
+  margin: 0 0 20px;
+  color: rgba(255, 255, 255, 0.8);
+  line-height: 1.4;
+}
+
+.pause-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.primary-btn,
+.danger-btn {
+  border: 0;
+  border-radius: 10px;
+  padding: 11px 16px;
+  min-width: 140px;
+  cursor: pointer;
+  font-weight: 700;
+  transition: transform 0.12s ease, opacity 0.12s ease;
+}
+
+.primary-btn:hover,
+.danger-btn:hover {
+  transform: translateY(-1px);
+  opacity: 0.95;
+}
+
+.primary-btn {
+  background: #22c55e;
+  color: #062312;
+}
+
+.danger-btn {
+  background: #ef4444;
+  color: #fff;
+}

@@ -1,0 +1,10 @@
+<div class="currency-wrap" *ngIf="currency$ | async as currency">
+  <div class="currency-item">
+    <span class="label">{{ 'ui.coins' | translate }}</span>
+    <span class="value">{{ currency.coins }}</span>
+  </div>
+  <div class="currency-item">
+    <span class="label">{{ 'ui.crystals' | translate }}</span>
+    <span class="value">{{ currency.crystals }}</span>
+  </div>
+</div>

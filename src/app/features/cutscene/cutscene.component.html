@@ -1,0 +1,10 @@
+<section class="cutscene-page">
+  <div class="backdrop"></div>
+  <div class="title" *ngIf="titleKey">{{ titleKey | translate }}</div>
+
+  <app-dialog-box
+    [visible]="true"
+    [sequence]="sequence"
+    (completed)="onCompleted()"
+  />
+</section>

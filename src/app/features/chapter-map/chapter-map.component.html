@@ -1,0 +1,50 @@
+<section class="chapter-map-page">
+  <header class="header">
+    <div>
+      <h1>{{ chapterNameKey | translate }}</h1>
+      <p>{{ 'menu.mission_select_title' | translate }}</p>
+    </div>
+    <button type="button" (click)="onBack()">{{ 'ui.back' | translate }}</button>
+  </header>
+
+  <div class="coming-soon" *ngIf="comingSoon">
+    <h2>{{ 'ui.coming_soon' | translate }}</h2>
+    <p>{{ 'menu.chapter_locked_hint' | translate }}</p>
+  </div>
+
+  <div class="layout" *ngIf="!comingSoon">
+    <div class="mission-list">
+      <button
+        type="button"
+        class="mission-node"
+        *ngFor="let mission of missions"
+        [class.locked]="mission.status === 'locked'"
+        [class.available]="mission.status === 'available'"
+        [class.completed]="mission.status === 'completed'"
+        [class.selected]="selectedMission?.missionId === mission.missionId"
+        (click)="selectMission(mission)"
+      >
+        <span class="icon">{{ mission.isBoss ? '👑' : '⚔' }}</span>
+        <span class="name">{{ mission.data?.nameKey ? (mission.data!.nameKey | translate) : ('ui.coming_soon' | translate) }}</span>
+        <span class="status">{{ getMissionStatusLabelKey(mission.status) | translate }}</span>
+      </button>
+    </div>
+
+    <aside class="mission-details" *ngIf="selectedMission as mission">
+      <h2>{{ mission.data?.nameKey ? (mission.data!.nameKey | translate) : ('ui.coming_soon' | translate) }}</h2>
+      <p class="desc">{{ mission.data?.descriptionKey ? (mission.data!.descriptionKey | translate) : ('ui.coming_soon' | translate) }}</p>
+      <p *ngIf="mission.data">{{ 'ui.recommended_level' | translate }}: {{ mission.data.recommendedLevel }}</p>
+      <p *ngIf="mission.data">{{ 'ui.coins' | translate }}: +{{ mission.data.reward.coins }}</p>
+      <p *ngIf="mission.data">{{ 'menu.reward' | translate }} XP: +{{ mission.data.reward.exp }}</p>
+
+      <button
+        type="button"
+        class="start-btn"
+        [disabled]="!canStartMission(mission)"
+        (click)="onStartMission()"
+      >
+        {{ 'ui.start_mission' | translate }}
+      </button>
+    </aside>
+  </div>
+</section>

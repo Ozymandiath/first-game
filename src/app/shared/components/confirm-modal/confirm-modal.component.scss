@@ -1,0 +1,50 @@
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(0, 0, 0, 0.55);
+  z-index: 60;
+}
+
+.modal-card {
+  width: min(440px, calc(100vw - 24px));
+  padding: 18px;
+  border-radius: 12px;
+  background: #131722;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.title {
+  margin: 0 0 8px;
+}
+
+.message {
+  margin: 0 0 16px;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.primary,
+.secondary {
+  border: 0;
+  border-radius: 8px;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+
+.primary {
+  background: #22c55e;
+  color: #04210f;
+  font-weight: 700;
+}
+
+.secondary {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+}

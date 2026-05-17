@@ -1,0 +1,14 @@
+<section class="result-page">
+  <h1>Поражение</h1>
+  <div class="stats" *ngIf="lastDefeat">
+    <p>Волны: {{ lastDefeat.wavesCompleted }}/{{ lastDefeat.totalWaves }}</p>
+    <p>Причина: {{ lastDefeat.reason === 'hero_death' ? 'Герой пал в бою' : 'Объект защиты уничтожен' }}</p>
+    <p>Монеты забега: {{ lastDefeat.coinsCollectedDuringRun }}</p>
+    <p>Кристаллы забега: {{ lastDefeat.crystalsCollectedDuringRun }}</p>
+    <p>Утешительный опыт: {{ lastDefeat.consolationExp }}</p>
+  </div>
+  <div class="actions">
+    <button type="button" (click)="onRetry()">Повторить</button>
+    <button type="button" (click)="onBack()">К карте</button>
+  </div>
+</section>

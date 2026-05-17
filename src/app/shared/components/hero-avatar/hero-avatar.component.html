@@ -1,0 +1,7 @@
+<div class="hero-avatar" *ngIf="hero$ | async as hero">
+  <div class="avatar-icon">{{ hero.skinId === 'default' ? 'M' : hero.skinId[0] }}</div>
+  <div class="meta">
+    <div class="name">{{ 'character.murlok.name' | translate }}</div>
+    <div class="level">{{ 'ui.level_short' | translate }} {{ hero.level }}</div>
+  </div>
+</div>

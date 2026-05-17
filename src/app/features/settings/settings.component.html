@@ -1,0 +1,62 @@
+<section class="settings-overlay">
+  <article class="settings-page">
+    <header class="settings-header">
+      <h1>{{ 'settings.title' | translate }}</h1>
+      <button type="button" class="back-btn" (click)="onBack()">
+        {{ 'ui.back' | translate }}
+      </button>
+    </header>
+
+    <label class="row">
+      <span>{{ 'settings.sound_volume' | translate }}</span>
+      <input
+        type="range"
+        min="0"
+        max="100"
+        [value]="settings.soundVolume"
+        (input)="onSoundVolumeChange(+$any($event.target).value)"
+      />
+      <strong>{{ settings.soundVolume }}</strong>
+    </label>
+
+    <label class="row">
+      <span>{{ 'settings.music_volume' | translate }}</span>
+      <input
+        type="range"
+        min="0"
+        max="100"
+        [value]="settings.musicVolume"
+        (input)="onMusicVolumeChange(+$any($event.target).value)"
+      />
+      <strong>{{ settings.musicVolume }}</strong>
+    </label>
+
+    <label class="row">
+      <span>{{ 'settings.language' | translate }}</span>
+      <select [value]="settings.language" (change)="onLanguageChange($any($event.target).value)">
+        <option value="ru">{{ 'settings.language_ru' | translate }}</option>
+        <option value="en">{{ 'settings.language_en' | translate }}</option>
+      </select>
+    </label>
+
+    <label class="row">
+      <span>{{ 'settings.auto_attack' | translate }}</span>
+      <input
+        type="checkbox"
+        [checked]="settings.autoAttack"
+        (change)="onAutoAttackChange($any($event.target).checked)"
+      />
+    </label>
+
+    <section class="controls">
+      <h2>{{ 'settings.controls_pc' | translate }}</h2>
+      <p>{{ 'settings.controls_move' | translate }}</p>
+      <p>{{ 'settings.controls_aim' | translate }}</p>
+      <p>{{ 'settings.controls_attack' | translate }}</p>
+      <p>{{ 'settings.controls_ability1' | translate }}</p>
+      <p>{{ 'settings.controls_ability2' | translate }}</p>
+      <p>{{ 'settings.controls_interact' | translate }}</p>
+      <p>{{ 'settings.controls_pause' | translate }}</p>
+    </section>
+  </article>
+</section>

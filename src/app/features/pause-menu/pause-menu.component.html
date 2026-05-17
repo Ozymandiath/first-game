@@ -1,0 +1,19 @@
+<section class="pause-overlay" *ngIf="visible">
+  <article class="pause-card" role="dialog" aria-modal="true" aria-label="Пауза">
+    <h2 class="pause-title">Пауза</h2>
+
+    <p class="pause-text">
+      Игра остановлена.
+    </p>
+
+    <div class="pause-actions">
+      <button type="button" class="primary-btn" (click)="resume()">
+        Продолжить
+      </button>
+
+      <button type="button" class="danger-btn" (click)="surrender()">
+        Сдаться
+      </button>
+    </div>
+  </article>
+</section>

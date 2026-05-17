@@ -1,0 +1,130 @@
+<section class="shop-page">
+  <header>
+    <h1>{{ 'shop.title' | translate }}</h1>
+    <p class="player-resources">
+      <span class="resource-item"><span class="resource-icon">💰</span><span class="resource-value">{{ catalog.playerCoins }}</span></span>
+      <span class="resource-item"><span class="resource-icon">💎</span><span class="resource-value">{{ catalog.playerCrystals }}</span></span>
+    </p>
+  </header>
+
+  <nav class="tabs">
+    <button type="button" [class.active]="tab === 'weapons'" (click)="setTab('weapons')">{{ 'shop.tab_weapons' | translate }}</button>
+    <button type="button" [class.active]="tab === 'abilities'" (click)="setTab('abilities')">{{ 'shop.tab_abilities' | translate }}</button>
+    <button type="button" [class.active]="tab === 'skins'" (click)="setTab('skins')">{{ 'shop.tab_skins' | translate }}</button>
+  </nav>
+
+  <div class="shop-grid" *ngIf="tab === 'abilities'">
+    <article class="shop-card" *ngFor="let item of catalog.abilities">
+      <div class="card-header">
+        <h3>{{ item.data.nameKey | translate }}</h3>
+        <span class="item-level">{{ 'ui.level' | translate }} {{ item.currentUpgradeLevel }}</span>
+      </div>
+
+      <div class="card-description">{{ item.data.descriptionKey | translate }}</div>
+
+      <div class="card-stats" *ngIf="item.status === 'owned' || item.status === 'can_upgrade' || item.status === 'equipped'">
+        <div class="stat-row"><span>Урон:</span><span>{{ item.resolvedStats.damage }}</span></div>
+        <div class="stat-row"><span>Кулдаун:</span><span>{{ item.resolvedStats.cooldownMs / 1000 }}s</span></div>
+        <div class="stat-row" *ngIf="item.resolvedStats.aoeRadius > 0"><span>Радиус:</span><span>{{ item.resolvedStats.aoeRadius }}</span></div>
+      </div>
+
+      <div class="card-footer">
+        <div class="price-info" *ngIf="item.status === 'available' || item.status === 'can_upgrade'">
+          <span class="price-label">{{ item.status === 'can_upgrade' ? 'Улучшение:' : 'Стоимость:' }}</span>
+          <span class="price-value">{{ item.nextUpgradeCost }} 💰</span>
+        </div>
+        <div class="requirement" *ngIf="item.status === 'locked'">Требуется уровень {{ item.data.recommendedPlayerLevel }}</div>
+
+        <button 
+          type="button" 
+          class="action-button" 
+          [class.btn-buy]="item.status === 'available'" 
+          [class.btn-upgrade]="item.status === 'can_upgrade'" 
+          [class.btn-equipped]="item.status === 'equipped'" 
+          [disabled]="item.status !== 'available' && item.status !== 'can_upgrade'" 
+          (click)="buyAbility(item.abilityId)"
+        >
+          <span *ngIf="item.status === 'available'">{{ 'ui.buy' | translate }}</span>
+          <span *ngIf="item.status === 'can_upgrade'">Улучшить</span>
+          <span *ngIf="item.status === 'equipped'">Экипировано</span>
+          <span *ngIf="item.status === 'owned'">Владеете</span>
+          <span *ngIf="item.status === 'locked'">Заблокировано</span>
+        </button>
+      </div>
+    </article>
+  </div>
+
+  <div class="shop-grid" *ngIf="tab === 'weapons'">
+    <article class="shop-card" *ngFor="let item of catalog.weapons">
+      <div class="card-header">
+        <h3>{{ item.data.nameKey | translate }}</h3>
+        <span class="item-level">{{ 'ui.level' | translate }} {{ item.currentUpgradeLevel }}</span>
+      </div>
+
+      <div class="card-description">{{ item.data.descriptionKey | translate }}</div>
+
+      <div class="card-stats" *ngIf="item.status === 'owned' || item.status === 'can_upgrade' || item.status === 'equipped'">
+        <div class="stat-row"><span>Урон:</span><span>{{ item.resolvedStats.damage }}</span></div>
+        <div class="stat-row"><span>Скорострельность:</span><span>{{ item.resolvedStats.attackSpeed }}</span></div>
+      </div>
+
+      <div class="card-footer">
+        <div class="price-info" *ngIf="item.status === 'available' || item.status === 'can_upgrade'">
+          <span class="price-label">{{ item.status === 'can_upgrade' ? 'Улучшение:' : 'Стоимость:' }}</span>
+          <span class="price-value">{{ item.nextUpgradeCost }} 💰</span>
+        </div>
+        <div class="requirement" *ngIf="item.status === 'locked'">Требуется уровень {{ item.data.recommendedPlayerLevel }}</div>
+
+        <button 
+          type="button" 
+          class="action-button" 
+          [class.btn-buy]="item.status === 'available'" 
+          [class.btn-upgrade]="item.status === 'can_upgrade'" 
+          [class.btn-equipped]="item.status === 'equipped'" 
+          [disabled]="item.status !== 'available' && item.status !== 'can_upgrade'" 
+          (click)="buyWeapon(item.weaponId)"
+        >
+          <span *ngIf="item.status === 'available'">{{ 'ui.buy' | translate }}</span>
+          <span *ngIf="item.status === 'can_upgrade'">Улучшить</span>
+          <span *ngIf="item.status === 'equipped'">Экипировано</span>
+          <span *ngIf="item.status === 'owned'">Владеете</span>
+          <span *ngIf="item.status === 'locked'">Заблокировано</span>
+        </button>
+      </div>
+    </article>
+  </div>
+
+  <div class="shop-grid" *ngIf="tab === 'skins'">
+    <article class="shop-card" *ngFor="let item of catalog.skins">
+      <div class="card-header">
+        <h3>{{ item.data.nameKey | translate }}</h3>
+      </div>
+
+      <div class="card-description">{{ item.data.descriptionKey | translate }}</div>
+
+      <div class="card-footer">
+        <div class="price-info" *ngIf="item.status === 'available'">
+          <span class="price-label">Стоимость:</span>
+          <span class="price-value">{{ item.data.price }} {{ item.data.currency === 'coins' ? '💰' : '💎' }}</span>
+        </div>
+        <div class="requirement" *ngIf="item.status === 'locked'">Требуется уровень {{ item.data.recommendedPlayerLevel }}</div>
+
+        <button 
+          type="button" 
+          class="action-button" 
+          [class.btn-buy]="item.status === 'available'" 
+          [class.btn-equipped]="item.status === 'equipped'" 
+          [disabled]="item.status !== 'available'" 
+          (click)="buySkin(item.skinId)"
+        >
+          <span *ngIf="item.status === 'available'">{{ 'ui.buy' | translate }}</span>
+          <span *ngIf="item.status === 'equipped'">Экипировано</span>
+          <span *ngIf="item.status === 'owned'">Владеете</span>
+          <span *ngIf="item.status === 'locked'">Заблокировано</span>
+        </button>
+      </div>
+    </article>
+  </div>
+
+  <footer><button type="button" class="back-button" (click)="onBack()">{{ 'ui.back' | translate }}</button></footer>
+</section>

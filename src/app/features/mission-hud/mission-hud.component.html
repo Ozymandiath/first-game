@@ -1,0 +1,53 @@
+<section class="battle-hud">
+  <header class="top-bar">
+    <div class="hp-wrap">
+      <div class="hp-bar">
+        <div class="hp-fill" [style.width.%]="hpPercent"></div>
+      </div>
+      <span class="hp-label">{{ currentHp }} / {{ maxHp }}</span>
+    </div>
+
+    <div class="resource-strip">
+      <span class="res-pill">{{ 'hud.wave' | translate }} {{ waveCurrent }}/{{ waveTotal }}</span>
+      <span class="res-pill res-pill--gold">{{ coins }} 🪙</span>
+      <span class="res-pill res-pill--crystal" *ngIf="crystals > 0">{{ crystals }} 💎</span>
+    </div>
+  </header>
+
+  <div class="defense-bar" *ngIf="defenseObject && !defenseObject.isDestroyed">
+    <span>Центр деревни</span>
+    <div class="defense-track">
+      <div class="defense-fill" [style.width.%]="getDefenseHpPercent()"></div>
+    </div>
+  </div>
+
+  <div class="buff-strip" *ngIf="activeUpgrades.length > 0">
+    <span
+      *ngFor="let upgrade of activeUpgrades"
+      class="buff-chip"
+      [ngClass]="getRarityClass(upgrade.rarity)"
+      [title]="upgrade.description"
+    >
+      {{ upgrade.name }}<ng-container *ngIf="upgrade.stackNumber > 1"> ×{{ upgrade.stackNumber }}</ng-container>
+    </span>
+  </div>
+
+  <footer class="ability-dock">
+    <button
+      type="button"
+      class="ability-btn"
+      *ngFor="let slot of abilitySlots"
+      [class.ready]="slot.isReady && !slot.isEmpty"
+      [class.cooling]="!slot.isReady && !slot.isEmpty"
+      [class.empty]="slot.isEmpty"
+      (pointerdown)="onAbilityPress(slot.slotKey); $event.preventDefault()"
+      (pointerup)="onAbilityRelease(slot.slotKey)"
+      (pointercancel)="onAbilityRelease(slot.slotKey)"
+      (pointerleave)="onAbilityRelease(slot.slotKey)"
+    >
+      <span class="ability-key" *ngIf="!isTouchMode">{{ slot.hotkey }}</span>
+      <span class="ability-label">{{ slot.isEmpty ? '—' : slot.abilityName }}</span>
+      <span class="ability-cd" *ngIf="!slot.isReady && !slot.isEmpty">{{ formatCooldown(slot.remainingMs) }}</span>
+    </button>
+  </footer>
+</section>

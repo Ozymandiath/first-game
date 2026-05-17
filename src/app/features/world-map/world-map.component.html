@@ -1,0 +1,29 @@
+<section class="world-map-page">
+  <header class="header">
+    <h1>{{ 'menu.world_map_title' | translate }}</h1>
+    <button type="button" (click)="onBack()">{{ 'ui.back' | translate }}</button>
+  </header>
+
+  <div class="map-board">
+    <button
+      type="button"
+      class="chapter-node"
+      *ngFor="let chapter of chapters$ | async"
+      [class.locked]="chapter.progress.status === 'locked'"
+      [class.completed]="chapter.progress.status === 'completed'"
+      [class.selected]="chapter.progress.status === 'available'"
+      [style.left.%]="chapter.data.worldMapPosition.xPercent"
+      [style.top.%]="chapter.data.worldMapPosition.yPercent"
+      (click)="onChapterClick(chapter.chapterId)"
+    >
+      <div class="title">{{ chapter.data.nameKey | translate }}</div>
+      <div class="subtitle">{{ chapter.data.subtitleKey | translate }}</div>
+      <div class="status" *ngIf="chapter.progress.status === 'locked'">
+        {{ 'ui.locked' | translate }}
+      </div>
+      <div class="status done" *ngIf="chapter.progress.status === 'completed'">
+        {{ 'ui.owned' | translate }}
+      </div>
+    </button>
+  </div>
+</section>

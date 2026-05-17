@@ -1,0 +1,400 @@
+<section class="upgrades-page">
+
+  <!-- ═══════════════════════════════════════ ХЕДЕР ═══════════════════════════════════════ -->
+  <header class="page-header">
+    <h1>Улучшения</h1>
+    <div class="header-right">
+      <div class="resources">
+        <span class="resource coins">
+          <span class="res-icon">💰</span>
+          <span class="res-value">{{ playerService.snapshot.coins }}</span>
+        </span>
+        <span class="resource crystals">
+          <span class="res-icon">💎</span>
+          <span class="res-value">{{ playerService.snapshot.crystals }}</span>
+        </span>
+        <span class="player-level">
+          Lv.{{ playerService.snapshot.level }}
+        </span>
+      </div>
+      <button type="button" class="btn-back" (click)="onBack()">
+        Назад
+      </button>
+    </div>
+  </header>
+
+  <!-- ═══════════════════════════════════════ ТАБЫ ════════════════════════════════════════ -->
+  <nav class="tabs">
+    <button
+      type="button"
+      [class.active]="activeTab === 'hero'"
+      (click)="setTab('hero')"
+    >Герой</button>
+    <button
+      type="button"
+      [class.active]="activeTab === 'weapons'"
+      (click)="setTab('weapons')"
+    >Оружие</button>
+    <button
+      type="button"
+      [class.active]="activeTab === 'abilities'"
+      (click)="setTab('abilities')"
+    >Способности</button>
+    <button
+      type="button"
+      [class.active]="activeTab === 'skins'"
+      (click)="setTab('skins')"
+    >Скины</button>
+  </nav>
+
+  <!-- ═══════════════════════════════════════ КОНТЕНТ ═════════════════════════════════════ -->
+  <div class="content-scroll">
+
+    <!-- ─────────────────── ГЕРОЙ ─────────────────── -->
+    <div class="tab-pane" *ngIf="activeTab === 'hero'">
+      <ng-container *ngFor="let cat of categoryKeys">
+        <div class="category-block" *ngIf="hasCategoryUpgrades(cat)">
+          <h2 class="category-label">{{ categoryLabels[cat] }}</h2>
+          <div class="upgrades-grid">
+            <article
+              class="upgrade-card"
+              *ngFor="let u of getUpgradesByCategory(cat)"
+              [class.is-max]="u.isMaxLevel"
+              [class.is-locked]="!u.isMaxLevel && !u.meetsLevelRequirement"
+            >
+              <!-- Иконка + заголовок -->
+              <div class="uc-top">
+                <div class="uc-icon">{{ u.data.emoji }}</div>
+                <div class="uc-title-block">
+                  <div class="uc-title-row">
+                    <h3>{{ u.data.nameKey | translate }}</h3>
+                    <span class="lvl-badge">{{ u.currentLevel }}/{{ u.data.maxLevel }}</span>
+                  </div>
+                  <p class="uc-desc">{{ u.data.descriptionKey | translate }}</p>
+                </div>
+              </div>
+
+              <!-- Прогресс-бар -->
+              <div class="uc-progress">
+                <div
+                  class="uc-progress-fill"
+                  [style.width.%]="(u.currentLevel / u.data.maxLevel) * 100"
+                  [style.background]="u.data.accentColor"
+                ></div>
+              </div>
+
+              <!-- Характеристика -->
+              <div class="uc-stat">
+                <span class="uc-stat-label">Текущий:</span>
+                <span class="uc-stat-value">{{ u.currentStatValue }}</span>
+                <ng-container *ngIf="!u.isMaxLevel && u.meetsLevelRequirement">
+                  <span class="uc-stat-arrow">→</span>
+                  <span class="uc-stat-next">{{ u.nextStatValue }}</span>
+                </ng-container>
+              </div>
+
+              <!-- Требование уровня -->
+              <div class="uc-req" *ngIf="!u.isMaxLevel && !u.meetsLevelRequirement">
+                🔒 Требуется Lv.{{ u.requiredPlayerLevel }}
+              </div>
+
+              <!-- Кнопка -->
+              <button
+                type="button"
+                class="btn-primary"
+                [disabled]="u.isMaxLevel || !u.canAfford || !u.meetsLevelRequirement"
+                (click)="buyHeroUpgrade(u.data.id)"
+              >
+                <ng-container *ngIf="u.isMaxLevel">✓ Максимум</ng-container>
+                <ng-container *ngIf="!u.isMaxLevel && !u.meetsLevelRequirement">Заблокировано</ng-container>
+                <ng-container *ngIf="!u.isMaxLevel && u.meetsLevelRequirement">
+                  <span [class.text-red]="!u.canAfford">{{ u.nextLevelCost }} 💰</span>
+                  &nbsp;— Улучшить
+                </ng-container>
+              </button>
+            </article>
+          </div>
+        </div>
+      </ng-container>
+    </div>
+
+    <!-- ─────────────────── ОРУЖИЕ ─────────────────── -->
+    <div class="tab-pane" *ngIf="activeTab === 'weapons'">
+      <div class="cards-grid" *ngIf="weapons.length > 0; else emptyWeapons">
+        <article
+          class="item-card"
+          *ngFor="let w of weapons"
+          [class.is-equipped]="w.isEquipped"
+        >
+          <div class="ic-header">
+            <h3>{{ w.name | translate }}</h3>
+            <span class="lvl-badge">Lv.{{ w.currentLevel }}/{{ w.maxLevel }}</span>
+          </div>
+          <p class="ic-desc">{{ w.description | translate }}</p>
+
+          <div class="stats-table">
+            <div class="stat-row">
+              <span class="stat-name">Урон</span>
+              <span class="stat-cur">{{ w.stats.damage }}</span>
+              <span class="stat-sep" *ngIf="w.nextLevelStats">→</span>
+              <span class="stat-nxt" *ngIf="w.nextLevelStats">{{ w.nextLevelStats.damage }}</span>
+            </div>
+            <div class="stat-row">
+              <span class="stat-name">Скорость атаки</span>
+              <span class="stat-cur">{{ w.stats.attackSpeed }}</span>
+              <span class="stat-sep" *ngIf="w.nextLevelStats">→</span>
+              <span class="stat-nxt" *ngIf="w.nextLevelStats">{{ w.nextLevelStats.attackSpeed }}</span>
+            </div>
+            <div class="stat-row">
+              <span class="stat-name">Дальность</span>
+              <span class="stat-cur">{{ w.stats.range }}</span>
+              <span class="stat-sep" *ngIf="w.nextLevelStats">→</span>
+              <span class="stat-nxt" *ngIf="w.nextLevelStats">{{ w.nextLevelStats.range }}</span>
+            </div>
+          </div>
+
+          <div class="ic-actions">
+            <button
+              type="button"
+              class="btn-equip"
+              *ngIf="!w.isEquipped"
+              (click)="equipWeapon(w.weaponId)"
+            >Экипировать</button>
+            <span class="badge-equipped" *ngIf="w.isEquipped">✓ Экипировано</span>
+
+            <button
+              type="button"
+              class="btn-primary"
+              *ngIf="w.nextLevelCost !== null"
+              [disabled]="!w.canUpgrade"
+              (click)="upgradeWeapon(w.weaponId)"
+            >
+              <span [class.text-red]="!w.canUpgrade">{{ w.nextLevelCost }} 💰</span>
+              &nbsp;— Улучшить
+            </button>
+            <span class="badge-max" *ngIf="w.nextLevelCost === null">✓ Максимум</span>
+          </div>
+        </article>
+      </div>
+
+      <ng-template #emptyWeapons>
+        <div class="empty-state">
+          <p>Нет оружия</p>
+          <span>Купите в магазине</span>
+        </div>
+      </ng-template>
+    </div>
+
+    <!-- ─────────────────── СПОСОБНОСТИ ─────────────────── -->
+    <div class="tab-pane" *ngIf="activeTab === 'abilities'">
+
+      <!-- Активные слоты Q / E -->
+      <div class="active-slots-row">
+        <div class="active-slot" *ngFor="let slot of activeSlots">
+          <div class="as-header">
+            <span class="as-label">{{ slot.label }}</span>
+            <span class="as-hotkey">{{ slot.hotkey }}</span>
+          </div>
+
+          <div class="as-body" *ngIf="slot.ability as ab">
+            <div class="as-name-row">
+              <strong>{{ ab.name | translate }}</strong>
+              <span class="lvl-badge">Lv.{{ ab.currentLevel }}</span>
+            </div>
+            <div class="as-stats">
+              <span *ngIf="ab.stats.damage > 0">⚔️ {{ ab.stats.damage }}</span>
+              <span>⏱ {{ ab.stats.cooldownMs / 1000 }}s</span>
+              <span *ngIf="ab.stats.aoeRadius > 0">💥 r{{ ab.stats.aoeRadius }}</span>
+              <span *ngIf="ab.stats.dashDistance > 0">💨 {{ ab.stats.dashDistance }}</span>
+              <span *ngIf="ab.stats.shieldHp > 0">🛡 {{ ab.stats.shieldHp }}</span>
+            </div>
+          </div>
+
+          <div class="as-empty" *ngIf="!slot.ability">
+            Нет способности
+          </div>
+        </div>
+      </div>
+
+      <div class="section-divider"></div>
+      <h2 class="section-title">Все способности</h2>
+
+      <div class="cards-grid" *ngIf="allAbilities.length > 0; else emptyAbilities">
+        <article
+          class="item-card ability-card"
+          *ngFor="let ab of allAbilities"
+          [class.is-equipped]="ab.isEquippedInSlot !== null"
+        >
+          <div class="ic-header">
+            <div>
+              <h3>{{ ab.name | translate }}</h3>
+              <span
+                class="slot-type-tag"
+                [class.tag-active]="ab.slotType === 'active'"
+                [class.tag-ultimate]="ab.slotType === 'ultimate'"
+              >
+                {{ ab.slotType === 'active' ? 'Q — Активная' : 'E — Ультимативная' }}
+              </span>
+            </div>
+            <span class="lvl-badge">Lv.{{ ab.currentLevel }}/{{ ab.maxLevel }}</span>
+          </div>
+
+          <p class="ic-desc">{{ ab.description | translate }}</p>
+
+          <!-- Характеристики с изменением -->
+          <div class="stats-table">
+            <div class="stat-row" *ngIf="ab.stats.damage > 0">
+              <span class="stat-name">Урон</span>
+              <span class="stat-cur">{{ ab.stats.damage }}</span>
+              <span class="stat-sep" *ngIf="ab.nextLevelStats">→</span>
+              <span class="stat-nxt" *ngIf="ab.nextLevelStats">{{ ab.nextLevelStats.damage }}</span>
+            </div>
+            <div class="stat-row">
+              <span class="stat-name">Кулдаун</span>
+              <span class="stat-cur">{{ ab.stats.cooldownMs / 1000 }}s</span>
+              <span class="stat-sep" *ngIf="ab.nextLevelStats">→</span>
+              <span class="stat-nxt" *ngIf="ab.nextLevelStats">{{ ab.nextLevelStats.cooldownMs / 1000 }}s</span>
+            </div>
+            <div class="stat-row" *ngIf="ab.stats.aoeRadius > 0">
+              <span class="stat-name">Радиус</span>
+              <span class="stat-cur">{{ ab.stats.aoeRadius }}</span>
+              <span class="stat-sep" *ngIf="ab.nextLevelStats">→</span>
+              <span class="stat-nxt" *ngIf="ab.nextLevelStats">{{ ab.nextLevelStats.aoeRadius }}</span>
+            </div>
+            <div class="stat-row" *ngIf="ab.stats.dashDistance > 0">
+              <span class="stat-name">Рывок</span>
+              <span class="stat-cur">{{ ab.stats.dashDistance }}</span>
+              <span class="stat-sep" *ngIf="ab.nextLevelStats">→</span>
+              <span class="stat-nxt" *ngIf="ab.nextLevelStats">{{ ab.nextLevelStats.dashDistance }}</span>
+            </div>
+            <div class="stat-row" *ngIf="ab.stats.shieldHp > 0">
+              <span class="stat-name">Щит HP</span>
+              <span class="stat-cur">{{ ab.stats.shieldHp }}</span>
+              <span class="stat-sep" *ngIf="ab.nextLevelStats">→</span>
+              <span class="stat-nxt" *ngIf="ab.nextLevelStats">{{ ab.nextLevelStats.shieldHp }}</span>
+            </div>
+          </div>
+
+          <div class="ic-actions">
+            <!-- Кнопка "Использовать в Q" -->
+            <button
+              type="button"
+              class="btn-equip"
+              *ngIf="canEquipInSlot(ab, 'ability1') && !isAlreadyEquippedInSlot(ab, 'ability1')"
+              (click)="equipAbility(ab.abilityId, 'ability1')"
+            >Использовать (Q)</button>
+
+            <!-- Кнопка "Использовать в E" -->
+            <button
+              type="button"
+              class="btn-equip"
+              *ngIf="canEquipInSlot(ab, 'ability2') && !isAlreadyEquippedInSlot(ab, 'ability2')"
+              (click)="equipAbility(ab.abilityId, 'ability2')"
+            >Использовать (E)</button>
+
+            <!-- Статус "Используется" -->
+            <span
+              class="badge-equipped"
+              *ngIf="ab.isEquippedInSlot !== null"
+            >✓ {{ ab.isEquippedInSlot === 'ability1' ? '(Q)' : '(E)' }}</span>
+
+            <!-- Улучшить -->
+            <button
+              type="button"
+              class="btn-primary"
+              *ngIf="ab.nextLevelCost !== null"
+              [disabled]="!ab.canUpgrade"
+              (click)="upgradeAbility(ab.abilityId)"
+            >
+              <span [class.text-red]="!ab.canUpgrade">{{ ab.nextLevelCost }} 💰</span>
+              &nbsp;— Улучшить
+            </button>
+            <span class="badge-max" *ngIf="ab.nextLevelCost === null">✓ Максимум</span>
+          </div>
+        </article>
+      </div>
+
+      <ng-template #emptyAbilities>
+        <div class="empty-state">
+          <p>Нет способностей</p>
+          <span>Купите в магазине</span>
+        </div>
+      </ng-template>
+    </div>
+
+    <!-- ─────────────────── СКИНЫ ─────────────────── -->
+    <div class="tab-pane" *ngIf="activeTab === 'skins'">
+      <div class="cards-grid" *ngIf="skins.length > 0; else emptySkins">
+        <article
+          class="item-card skin-card"
+          *ngFor="let sk of skins"
+          [class.is-equipped]="sk.isEquipped"
+        >
+          <div class="ic-header">
+            <h3>{{ sk.name | translate }}</h3>
+            <span class="lvl-badge" *ngIf="sk.maxLevel > 0">
+              Lv.{{ sk.currentLevel }}/{{ sk.maxLevel }}
+            </span>
+          </div>
+          <p class="ic-desc">{{ sk.description | translate }}</p>
+
+          <!-- Базовый бонус скина -->
+          <div class="skin-base-bonus" *ngIf="sk.baseSkinBonus">
+            <span class="bonus-label">Бонус скина:</span>
+            <span class="bonus-value">{{ sk.baseSkinBonus }}</span>
+          </div>
+
+          <!-- Бонус от прокачки -->
+          <div class="stats-table" *ngIf="sk.maxLevel > 0">
+            <div class="stat-row">
+              <span class="stat-name">💰 Бонус монет</span>
+              <span class="stat-cur">
+                +{{ (sk.currentBonus * 100).toFixed(0) }}%
+              </span>
+              <span class="stat-sep" *ngIf="sk.nextBonus !== null">→</span>
+              <span class="stat-nxt" *ngIf="sk.nextBonus !== null">
+                +{{ (sk.nextBonus * 100).toFixed(0) }}%
+              </span>
+            </div>
+            <div class="stat-row" *ngIf="sk.visualEffect">
+              <span class="stat-name">✨ Эффект</span>
+              <span class="stat-cur">{{ sk.visualEffect }}</span>
+            </div>
+          </div>
+
+          <div class="ic-actions">
+            <button
+              type="button"
+              class="btn-equip"
+              *ngIf="!sk.isEquipped"
+              (click)="equipSkin(sk.skinId)"
+            >Экипировать</button>
+            <span class="badge-equipped" *ngIf="sk.isEquipped">✓ Экипировано</span>
+
+            <button
+              type="button"
+              class="btn-primary"
+              *ngIf="sk.nextLevelCost !== null"
+              [disabled]="!sk.canUpgrade"
+              (click)="upgradeSkin(sk.skinId)"
+            >
+              <span [class.text-red]="!sk.canUpgrade">{{ sk.nextLevelCost }} 💰</span>
+              &nbsp;— Улучшить
+            </button>
+            <span class="badge-max" *ngIf="sk.nextLevelCost === null && sk.maxLevel > 0">
+              ✓ Максимум
+            </span>
+          </div>
+        </article>
+      </div>
+
+      <ng-template #emptySkins>
+        <div class="empty-state">
+          <p>Нет скинов</p>
+          <span>Купите в магазине</span>
+        </div>
+      </ng-template>
+    </div>
+
+  </div>
+</section>

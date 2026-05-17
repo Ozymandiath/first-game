@@ -1,0 +1,68 @@
+.dialog-overlay {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: end center;
+  pointer-events: none;
+  z-index: 500;
+  pointer-events: auto;
+}
+
+.dialog-card {
+  width: min(880px, calc(100vw - 24px));
+  margin-bottom: 16px;
+  padding: 14px;
+  border-radius: 12px;
+  background: rgba(9, 12, 20, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  pointer-events: auto;
+}
+
+.dialog-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.speaker {
+  font-weight: 700;
+}
+
+.dialog-text {
+  line-height: 1.45;
+  margin: 8px 0 12px;
+}
+
+.dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.dialog-actions--auto {
+  justify-content: center;
+}
+
+.auto-hint {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.primary-btn,
+.ghost-btn {
+  border: 0;
+  border-radius: 8px;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+
+.primary-btn {
+  background: #22c55e;
+  color: #062312;
+  font-weight: 700;
+}
+
+.ghost-btn {
+  background: transparent;
+  color: rgba(255, 255, 255, 0.85);
+}

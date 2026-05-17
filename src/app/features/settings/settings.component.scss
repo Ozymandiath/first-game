@@ -1,0 +1,78 @@
+.settings-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9;
+  display: grid;
+  place-items: center;
+  background: rgba(26, 35, 50, 0.75);
+}
+
+.settings-page {
+  width: min(720px, calc(100vw - 24px));
+  padding: 18px;
+  border-radius: 12px;
+  border: 1px solid #e0e3e8;
+  background: #ffffff;
+  color: #1a2332;
+  max-height: calc(100vh - 32px);
+  overflow: auto;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+}
+
+.settings-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 0 0 16px;
+}
+
+h1 {
+  margin: 0;
+  color: #1a2332;
+}
+
+.back-btn {
+  border: 1px solid #e0e3e8;
+  border-radius: 8px;
+  padding: 8px 12px;
+  cursor: pointer;
+  background: #ffffff;
+  color: #5a6475;
+  font-weight: 600;
+}
+
+.back-btn:hover {
+  background: #f8f9fa;
+  border-color: #b0b8c8;
+  color: #1a2332;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 220px 1fr 52px;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.row input[type='checkbox'] {
+  width: 20px;
+  height: 20px;
+}
+
+.controls {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid #e0e3e8;
+}
+
+.controls h2 {
+  margin: 0 0 10px;
+  font-size: 18px;
+}
+
+.controls p {
+  margin: 4px 0;
+  color: #5a6475;
+}

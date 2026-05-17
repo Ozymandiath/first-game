@@ -1,0 +1,56 @@
+<section class="mission-layout">
+  <!-- ЛЕВАЯ ЧАСТЬ -->
+  <div class="mission-left">
+    <header class="mission-header">
+      <div class="mission-title-block">
+        <h1 *ngIf="mission">
+          Глава {{ chapterId }} • Миссия {{ missionId }} — {{ mission.nameKey | translate }}
+        </h1>
+        <div class="mission-hint" *ngIf="!loading">{{ hintText }}</div>
+      </div>
+
+      <div class="mission-actions">
+        <button class="btn btn--pause" (click)="onPause()" [disabled]="!missionStarted || showDialog">
+          Пауза
+        </button>
+        <button class="btn btn--exit" (click)="onExit()">
+          Выйти
+        </button>
+      </div>
+    </header>
+
+    <div class="mission-message" *ngIf="loading">Загрузка миссии...</div>
+    <div class="mission-message" *ngIf="!loading && !missionStarted">Подготовка миссии...</div>
+
+    <div class="mission-objective" *ngIf="!loading && currentObjective">
+      <div class="mission-objective__label">Цель миссии</div>
+      <div class="mission-objective__text">{{ currentObjective }}</div>
+    </div>
+
+    <app-pause-menu
+      [visible]="isPaused"
+      (resumeClicked)="onResume()"
+      (surrenderClicked)="onExit()"
+    ></app-pause-menu>
+  </div>
+
+  <app-dialog-box
+    [sequence]="activeDialog"
+    [visible]="showDialog && !!activeDialog"
+    (completed)="onDialogCompleted()"
+  ></app-dialog-box>
+
+  <!-- ПРАВАЯ ЧАСТЬ -->
+  <div class="mission-right">
+    <app-mission-hud *ngIf="showHud" (surrenderClicked)="onExit()"></app-mission-hud>
+  </div>
+</section>
+
+<div class="wave-center-banner wave-center-banner--intermission" *ngIf="intermissionBanner">
+  {{ intermissionBanner }}
+</div>
+<div class="wave-center-banner wave-center-banner--start" *ngIf="waveStartBanner">
+  {{ waveStartBanner }}
+</div>
+
+<app-run-upgrade-picker></app-run-upgrade-picker>

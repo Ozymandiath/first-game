@@ -1,0 +1,701 @@
+// ═════════════════════════════════════════════════════════════════════════════
+// UPGRADES — СВЕТЛЫЙ НЕЙТРАЛЬНЫЙ ДИЗАЙН
+// ═════════════════════════════════════════════════════════════════════════════
+
+// ─── Переменные ──────────────────────────────────────────────────────────────
+$bg-page:       #f0f2f5;
+$bg-card:       #ffffff;
+$bg-input:      #f8f9fa;
+$border:        #e0e3e8;
+$border-hover:  #b0b8c8;
+$text-primary:  #1a2332;
+$text-secondary:#5a6475;
+$text-muted:    #9299a6;
+$blue:          #3b7dd8;
+$blue-light:    #e8f0fb;
+$green:         #2eac6d;
+$green-light:   #e8f7f0;
+$red:           #d94040;
+$purple:        #7c4dca;
+$purple-light:  #f0ebfa;
+$gold:          #c89a20;
+$gold-light:    #fdf5e0;
+$radius-sm:     6px;
+$radius-md:     10px;
+$radius-lg:     14px;
+$shadow-card:   0 2px 8px rgba(0,0,0,0.07);
+$shadow-hover:  0 4px 16px rgba(0,0,0,0.12);
+$transition:    all 0.18s ease;
+
+// ─── Страница ─────────────────────────────────────────────────────────────────
+.upgrades-page {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  width: 100%;
+  background: $bg-page;
+  color: $text-primary;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+  overflow: hidden;
+  font-size: 14px;
+}
+
+// ─── Хедер ───────────────────────────────────────────────────────────────────
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 28px;
+  background: $bg-card;
+  border-bottom: 1px solid $border;
+  flex-shrink: 0;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+
+  h1 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 700;
+    color: $text-primary;
+    letter-spacing: -0.3px;
+  }
+
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .resources {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .resource {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 12px;
+    border: 1px solid $border;
+    border-radius: $radius-sm;
+    font-weight: 600;
+    font-size: 14px;
+    background: $bg-card;
+
+    &.coins {
+      color: $gold;
+      border-color: #e8d58a;
+      background: $gold-light;
+    }
+
+    &.crystals {
+      color: $purple;
+      border-color: #c8b4e8;
+      background: $purple-light;
+    }
+
+    .res-icon { font-size: 16px; }
+    .res-value { font-size: 15px; }
+  }
+
+  .player-level {
+    padding: 6px 12px;
+    border: 1px solid #b8cce8;
+    border-radius: $radius-sm;
+    font-weight: 700;
+    font-size: 14px;
+    color: $blue;
+    background: $blue-light;
+  }
+
+  .btn-back {
+    padding: 8px 20px;
+    background: $bg-card;
+    border: 1px solid $border;
+    border-radius: $radius-sm;
+    color: $text-secondary;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: $transition;
+
+    &:hover {
+      border-color: $border-hover;
+      color: $text-primary;
+      background: $bg-input;
+    }
+
+    &:active { transform: translateY(1px); }
+  }
+}
+
+// ─── Табы ─────────────────────────────────────────────────────────────────────
+.tabs {
+  display: flex;
+  gap: 4px;
+  padding: 10px 28px;
+  background: $bg-card;
+  border-bottom: 1px solid $border;
+  flex-shrink: 0;
+
+  button {
+    flex: 1;
+    padding: 9px 12px;
+    background: $bg-input;
+    border: 1px solid $border;
+    border-radius: $radius-sm;
+    color: $text-secondary;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: $transition;
+
+    &:hover {
+      background: $bg-card;
+      border-color: $border-hover;
+      color: $text-primary;
+    }
+
+    &.active {
+      background: $blue;
+      border-color: $blue;
+      color: #fff;
+    }
+  }
+}
+
+// ─── Прокручиваемый контент ───────────────────────────────────────────────────
+.content-scroll {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 20px 28px 28px;
+
+  &::-webkit-scrollbar { width: 8px; }
+  &::-webkit-scrollbar-track { background: $bg-page; }
+  &::-webkit-scrollbar-thumb {
+    background: $border;
+    border-radius: 4px;
+    &:hover { background: $border-hover; }
+  }
+}
+
+.tab-pane {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+// ─── Общие вспомогательные классы ─────────────────────────────────────────────
+.lvl-badge {
+  padding: 3px 9px;
+  background: $blue-light;
+  border: 1px solid #b8cce8;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  color: $blue;
+  white-space: nowrap;
+}
+
+.badge-equipped {
+  padding: 8px 14px;
+  background: $green-light;
+  border: 1px solid #a8dfc0;
+  border-radius: $radius-sm;
+  font-size: 13px;
+  font-weight: 700;
+  color: $green;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.badge-max {
+  padding: 8px 14px;
+  background: $green-light;
+  border: 1px solid #a8dfc0;
+  border-radius: $radius-sm;
+  font-size: 13px;
+  font-weight: 600;
+  color: $green;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.text-red { color: $red !important; }
+
+// ─── Кнопки ───────────────────────────────────────────────────────────────────
+.btn-primary {
+  padding: 9px 14px;
+  background: $bg-card;
+  border: 1px solid $blue;
+  border-radius: $radius-sm;
+  color: $blue;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: $transition;
+  white-space: nowrap;
+
+  &:hover:not(:disabled) {
+    background: $blue;
+    color: #fff;
+    box-shadow: 0 3px 10px rgba(59,125,216,0.25);
+  }
+
+  &:active:not(:disabled) { transform: translateY(1px); }
+
+  &:disabled {
+    background: $bg-input;
+    border-color: $border;
+    color: $text-muted;
+    cursor: not-allowed;
+  }
+}
+
+.btn-equip {
+  padding: 9px 14px;
+  background: $bg-card;
+  border: 1px solid $purple;
+  border-radius: $radius-sm;
+  color: $purple;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: $transition;
+  white-space: nowrap;
+
+  &:hover {
+    background: $purple;
+    color: #fff;
+    box-shadow: 0 3px 10px rgba(124,77,202,0.25);
+  }
+
+  &:active { transform: translateY(1px); }
+}
+
+// ─── Таблица характеристик (переиспользуется) ────────────────────────────────
+.stats-table {
+  background: $bg-input;
+  border: 1px solid $border;
+  border-radius: $radius-sm;
+  padding: 8px 12px;
+  margin-bottom: 12px;
+}
+
+.stat-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 0;
+  font-size: 13px;
+  border-bottom: 1px solid $border;
+
+  &:last-child { border-bottom: none; }
+
+  .stat-name {
+    color: $text-muted;
+    flex: 1;
+    min-width: 80px;
+  }
+
+  .stat-cur {
+    font-weight: 700;
+    color: $text-primary;
+  }
+
+  .stat-sep {
+    color: $text-muted;
+    font-size: 12px;
+  }
+
+  .stat-nxt {
+    font-weight: 700;
+    color: $green;
+  }
+}
+
+// ─── Сетки карточек ───────────────────────────────────────────────────────────
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 14px;
+}
+
+.upgrades-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 14px;
+}
+
+// ─── Пустое состояние ────────────────────────────────────────────────────────
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  color: $text-muted;
+  text-align: center;
+
+  p {
+    margin: 0 0 6px;
+    font-size: 18px;
+    font-weight: 600;
+    color: $text-secondary;
+  }
+
+  span { font-size: 14px; }
+}
+
+// ═════════════════════════════════════════════════════════════════════════════
+// ВКЛАДКА "ГЕРОЙ"
+// ═════════════════════════════════════════════════════════════════════════════
+.category-block {
+  margin-bottom: 24px;
+
+  &:last-child { margin-bottom: 0; }
+}
+
+.category-label {
+  margin: 0 0 12px;
+  font-size: 13px;
+  font-weight: 700;
+  color: $text-muted;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+
+.upgrade-card {
+  background: $bg-card;
+  border: 1px solid $border;
+  border-radius: $radius-lg;
+  padding: 16px;
+  box-shadow: $shadow-card;
+  transition: $transition;
+
+  &:hover {
+    box-shadow: $shadow-hover;
+    border-color: $border-hover;
+  }
+
+  &.is-max {
+    border-color: #a8dfc0;
+    background: $green-light;
+  }
+
+  &.is-locked {
+    opacity: 0.55;
+  }
+
+  .uc-top {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .uc-icon {
+    width: 52px;
+    height: 52px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: $bg-input;
+    border: 1px solid $border;
+    border-radius: $radius-md;
+    font-size: 28px;
+  }
+
+  .uc-title-block {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .uc-title-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 5px;
+
+    h3 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      color: $text-primary;
+    }
+  }
+
+  .uc-desc {
+    margin: 0;
+    font-size: 12px;
+    color: $text-secondary;
+    line-height: 1.5;
+  }
+
+  .uc-progress {
+    height: 5px;
+    background: $border;
+    border-radius: 3px;
+    overflow: hidden;
+    margin-bottom: 10px;
+
+    .uc-progress-fill {
+      height: 100%;
+      border-radius: 3px;
+      transition: width 0.3s ease;
+      min-width: 0;
+    }
+  }
+
+  .uc-stat {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+    background: $bg-input;
+    border: 1px solid $border;
+    border-radius: $radius-sm;
+    font-size: 13px;
+    margin-bottom: 10px;
+
+    .uc-stat-label { color: $text-muted; }
+    .uc-stat-value { font-weight: 700; color: $text-primary; }
+    .uc-stat-arrow { color: $text-muted; }
+    .uc-stat-next { font-weight: 700; color: $green; }
+  }
+
+  .uc-req {
+    padding: 7px 10px;
+    background: $gold-light;
+    border: 1px solid #e8d58a;
+    border-radius: $radius-sm;
+    font-size: 12px;
+    font-weight: 600;
+    color: $gold;
+    margin-bottom: 10px;
+  }
+
+  .btn-primary {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+// ═════════════════════════════════════════════════════════════════════════════
+// ОБЩАЯ КАРТОЧКА ПРЕДМЕТА
+// ═════════════════════════════════════════════════════════════════════════════
+.item-card {
+  background: $bg-card;
+  border: 1px solid $border;
+  border-radius: $radius-lg;
+  padding: 16px;
+  box-shadow: $shadow-card;
+  transition: $transition;
+
+  &:hover {
+    box-shadow: $shadow-hover;
+    border-color: $border-hover;
+  }
+
+  &.is-equipped {
+    border-color: #a8dfc0;
+    box-shadow: 0 2px 8px rgba(46,172,109,0.15);
+  }
+
+  .ic-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 6px;
+
+    h3 {
+      margin: 0 0 4px;
+      font-size: 15px;
+      font-weight: 700;
+      color: $text-primary;
+    }
+  }
+
+  .ic-desc {
+    margin: 0 0 12px;
+    font-size: 12px;
+    color: $text-secondary;
+    line-height: 1.5;
+  }
+
+  .ic-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 4px;
+  }
+}
+
+// ═════════════════════════════════════════════════════════════════════════════
+// ВКЛАДКА "СПОСОБНОСТИ"
+// ═════════════════════════════════════════════════════════════════════════════
+
+// Слоты Q и E вверху
+.active-slots-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.active-slot {
+  background: $bg-card;
+  border: 1px solid $blue;
+  border-radius: $radius-lg;
+  padding: 14px;
+  box-shadow: $shadow-card;
+
+  .as-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid $border;
+
+    .as-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: $text-primary;
+    }
+
+    .as-hotkey {
+      padding: 4px 12px;
+      background: $blue-light;
+      border: 1px solid #b8cce8;
+      border-radius: 4px;
+      font-size: 13px;
+      font-weight: 700;
+      color: $blue;
+    }
+  }
+
+  .as-body {
+    .as-name-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+
+      strong {
+        font-size: 14px;
+        color: $text-primary;
+      }
+    }
+
+    .as-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+
+      span {
+        padding: 4px 8px;
+        background: $bg-input;
+        border: 1px solid $border;
+        border-radius: 4px;
+        font-size: 12px;
+        color: $text-secondary;
+        font-weight: 600;
+      }
+    }
+  }
+
+  .as-empty {
+    padding: 16px 0;
+    text-align: center;
+    color: $text-muted;
+    font-size: 13px;
+    font-style: italic;
+  }
+}
+
+.section-divider {
+  height: 1px;
+  background: $border;
+  margin: 20px 0;
+}
+
+.section-title {
+  margin: 0 0 14px;
+  font-size: 16px;
+  font-weight: 700;
+  color: $text-primary;
+}
+
+// Теги типа слота
+.slot-type-tag {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  margin-top: 2px;
+
+  &.tag-active {
+    background: $blue-light;
+    border: 1px solid #b8cce8;
+    color: $blue;
+  }
+
+  &.tag-ultimate {
+    background: $gold-light;
+    border: 1px solid #e8d58a;
+    color: $gold;
+  }
+}
+
+// ═════════════════════════════════════════════════════════════════════════════
+// ВКЛАДКА "СКИНЫ"
+// ═════════════════════════════════════════════════════════════════════════════
+.skin-base-bonus {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  background: $purple-light;
+  border: 1px solid #c8b4e8;
+  border-radius: $radius-sm;
+  margin-bottom: 10px;
+  font-size: 13px;
+
+  .bonus-label {
+    color: $purple;
+    font-weight: 600;
+  }
+
+  .bonus-value {
+    font-weight: 700;
+    color: $text-primary;
+  }
+}
+
+// ═════════════════════════════════════════════════════════════════════════════
+// АДАПТИВНОСТЬ
+// ═════════════════════════════════════════════════════════════════════════════
+@media (max-width: 900px) {
+  .page-header {
+    padding: 12px 16px;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    h1 { font-size: 18px; }
+  }
+
+  .tabs { padding: 8px 16px; }
+  .content-scroll { padding: 16px; }
+
+  .upgrades-grid,
+  .cards-grid,
+  .active-slots-row {
+    grid-template-columns: 1fr;
+  }
+}

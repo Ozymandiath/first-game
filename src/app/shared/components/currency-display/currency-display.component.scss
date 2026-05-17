@@ -1,0 +1,22 @@
+.currency-wrap {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.currency-item {
+  display: inline-flex;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.label {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 12px;
+}
+
+.value {
+  font-weight: 700;
+}

@@ -1,0 +1,14 @@
+<section class="modal-overlay" *ngIf="visible" (click)="onCancel()">
+  <article class="modal-card" (click)="$event.stopPropagation()">
+    <h3 class="title">{{ titleKey | translate }}</h3>
+    <p class="message">{{ messageKey | translate }}</p>
+    <div class="actions">
+      <button type="button" class="secondary" (click)="onCancel()">
+        {{ cancelLabelKey | translate }}
+      </button>
+      <button type="button" class="primary" (click)="onConfirm()">
+        {{ confirmLabelKey | translate }}
+      </button>
+    </div>
+  </article>
+</section>

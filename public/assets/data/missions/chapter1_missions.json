@@ -1,0 +1,126 @@
+[
+  {
+    "id": 1,
+    "chapterId": 1,
+    "nameKey": "mission.ch1_m1.name",
+    "descriptionKey": "mission.ch1_m1.description",
+    "type": "combat",
+    "arenaType": "forest_edge",
+    "recommendedLevel": 1,
+    "backgroundKey": "arena_forest_edge",
+    "battleMusicKey": "chapter1_battle",
+    "tilemapKey": "tilemap_forest_edge",
+    "requiresBlessing": false,
+    "reward": { "coins": 150, "exp": 80, "repeatMultiplier": 0.5 },
+    "waves": [
+      { "waveNumber": 1, "enemies": [{ "enemyType": "shadow_wolf", "count": 4, "spawnDelayMs": 0 }], "isBossWave": false, "isMinibossWave": false, "pauseAfterMs": 8000, "showUpgradePicker": true, "survivalTimeSec": null },
+      { "waveNumber": 2, "enemies": [{ "enemyType": "shadow_wolf", "count": 3, "spawnDelayMs": 0 }, { "enemyType": "shadow_crow", "count": 3, "spawnDelayMs": 3000 }], "isBossWave": false, "isMinibossWave": false, "pauseAfterMs": 8000, "showUpgradePicker": true, "survivalTimeSec": null },
+      { "waveNumber": 3, "enemies": [{ "enemyType": "shadow_wolf", "count": 5, "spawnDelayMs": 0 }, { "enemyType": "shadow_crow", "count": 4, "spawnDelayMs": 2000 }], "isBossWave": false, "isMinibossWave": false, "pauseAfterMs": 0, "showUpgradePicker": false, "survivalTimeSec": null }
+    ]
+  },
+  {
+    "id": 2,
+    "chapterId": 1,
+    "nameKey": "mission.ch1_m2.name",
+    "descriptionKey": "mission.ch1_m2.description",
+    "type": "combat",
+    "arenaType": "village",
+    "recommendedLevel": 2,
+    "backgroundKey": "arena_village",
+    "battleMusicKey": "chapter1_battle",
+    "tilemapKey": "tilemap_village",
+    "requiresBlessing": false,
+    "reward": { "coins": 200, "exp": 100, "repeatMultiplier": 0.5 },
+    "waves": [
+      { "waveNumber": 1, "enemies": [{ "enemyType": "shadow_villager", "count": 4, "spawnDelayMs": 0 }], "isBossWave": false, "isMinibossWave": false, "pauseAfterMs": 7000, "showUpgradePicker": false, "survivalTimeSec": null },
+      { "waveNumber": 2, "enemies": [{ "enemyType": "shadow_wolf", "count": 3, "spawnDelayMs": 0 }, { "enemyType": "shadow_villager", "count": 3, "spawnDelayMs": 2000 }], "isBossWave": false, "isMinibossWave": false, "pauseAfterMs": 7000, "showUpgradePicker": true, "survivalTimeSec": null, "dialogTrigger": "diary_found" },
+      { "waveNumber": 3, "enemies": [{ "enemyType": "shadow_villager", "count": 5, "spawnDelayMs": 0 }, { "enemyType": "shadow_wolf", "count": 2, "spawnDelayMs": 3000 }], "isBossWave": false, "isMinibossWave": false, "pauseAfterMs": 7000, "showUpgradePicker": false, "survivalTimeSec": null },
+      { "waveNumber": 4, "enemies": [{ "enemyType": "shadow_wolf", "count": 4, "spawnDelayMs": 0 }, { "enemyType": "shadow_villager", "count": 4, "spawnDelayMs": 2000 }], "isBossWave": false, "isMinibossWave": false, "pauseAfterMs": 7000, "showUpgradePicker": true, "survivalTimeSec": null },
+      { "waveNumber": 5, "enemies": [{ "enemyType": "shadow_villager", "count": 6, "spawnDelayMs": 0 }, { "enemyType": "shadow_wolf", "count": 4, "spawnDelayMs": 1500 }, { "enemyType": "shadow_crow", "count": 2, "spawnDelayMs": 4000 }], "isBossWave": false, "isMinibossWave": false, "pauseAfterMs": 0, "showUpgradePicker": false, "survivalTimeSec": null }
+    ]
+  },
+  {
+    "id": 3,
+    "chapterId": 1,
+    "nameKey": "mission.ch1_m3.name",
+    "descriptionKey": "mission.ch1_m3.description",
+    "type": "combat",
+    "arenaType": "roots",
+    "recommendedLevel": 3,
+    "backgroundKey": "arena_roots",
+    "battleMusicKey": "chapter1_battle",
+    "tilemapKey": "tilemap_roots",
+    "requiresBlessing": false,
+    "reward": { "coins": 260, "exp": 130, "repeatMultiplier": 0.5 },
+    "waves": [
+      { "waveNumber": 1, "enemies": [{ "enemyType": "shadow_wolf", "count": 3, "spawnDelayMs": 0 }, { "enemyType": "tree_guardian", "count": 2, "spawnDelayMs": 2000 }], "isBossWave": false, "isMinibossWave": false, "pauseAfterMs": 8000, "showUpgradePicker": true, "survivalTimeSec": null },
+      { "waveNumber": 2, "enemies": [{ "enemyType": "shadow_villager", "count": 4, "spawnDelayMs": 0 }, { "enemyType": "tree_guardian", "count": 3, "spawnDelayMs": 2500 }], "isBossWave": false, "isMinibossWave": false, "pauseAfterMs": 8000, "showUpgradePicker": false, "survivalTimeSec": null },
+      { "waveNumber": 3, "enemies": [{ "enemyType": "shadow_wolf", "count": 5, "spawnDelayMs": 0 }, { "enemyType": "tree_guardian", "count": 4, "spawnDelayMs": 2000 }, { "enemyType": "shadow_crow", "count": 2, "spawnDelayMs": 5000 }], "isBossWave": false, "isMinibossWave": false, "pauseAfterMs": 8000, "showUpgradePicker": true, "survivalTimeSec": null },
+      { "waveNumber": 4, "enemies": [{ "enemyType": "corrupted_guardian", "count": 1, "spawnDelayMs": 0 }], "isBossWave": false, "isMinibossWave": true, "pauseAfterMs": 0, "showUpgradePicker": false, "survivalTimeSec": null, "dialogTrigger": "miniboss_spawn" }
+    ]
+  },
+  {
+    "id": 4,
+    "chapterId": 1,
+    "nameKey": "mission.ch1_m4.name",
+    "descriptionKey": "mission.ch1_m4.description",
+    "type": "survival",
+    "arenaType": "trap",
+    "recommendedLevel": 4,
+    "backgroundKey": "arena_trap",
+    "battleMusicKey": "chapter1_battle",
+    "tilemapKey": "tilemap_trap",
+    "requiresBlessing": false,
+    "reward": { "coins": 320, "exp": 160, "repeatMultiplier": 0.5 },
+    "waves": [
+      { "waveNumber": 1, "enemies": [{ "enemyType": "shadow_wolf_elite", "count": 5, "spawnDelayMs": 0 }, { "enemyType": "shadow_crow", "count": 3, "spawnDelayMs": 5000 }], "isBossWave": false, "isMinibossWave": false, "pauseAfterMs": 5000, "showUpgradePicker": false, "survivalTimeSec": 60 },
+      { "waveNumber": 2, "enemies": [{ "enemyType": "shadow_wolf_elite", "count": 4, "spawnDelayMs": 0 }, { "enemyType": "shadow_villager_elite", "count": 4, "spawnDelayMs": 3000 }, { "enemyType": "tree_guardian", "count": 2, "spawnDelayMs": 8000 }], "isBossWave": false, "isMinibossWave": false, "pauseAfterMs": 5000, "showUpgradePicker": true, "survivalTimeSec": 60 },
+      { "waveNumber": 3, "enemies": [{ "enemyType": "shadow_wolf_elite", "count": 6, "spawnDelayMs": 0 }, { "enemyType": "tree_guardian", "count": 3, "spawnDelayMs": 4000 }, { "enemyType": "shadow_crow", "count": 4, "spawnDelayMs": 6000 }], "isBossWave": false, "isMinibossWave": false, "pauseAfterMs": 5000, "showUpgradePicker": false, "survivalTimeSec": 60 },
+      { "waveNumber": 4, "enemies": [{ "enemyType": "shadow_villager_elite", "count": 6, "spawnDelayMs": 0 }, { "enemyType": "shadow_wolf_elite", "count": 5, "spawnDelayMs": 3000 }, { "enemyType": "tree_guardian", "count": 3, "spawnDelayMs": 7000 }], "isBossWave": false, "isMinibossWave": false, "pauseAfterMs": 5000, "showUpgradePicker": true, "survivalTimeSec": 60, "dialogTrigger": "altar_discovered" },
+      { "waveNumber": 5, "enemies": [{ "enemyType": "shadow_wolf_elite", "count": 7, "spawnDelayMs": 0 }, { "enemyType": "shadow_villager_elite", "count": 5, "spawnDelayMs": 2000 }, { "enemyType": "shadow_crow", "count": 5, "spawnDelayMs": 4000 }, { "enemyType": "tree_guardian", "count": 4, "spawnDelayMs": 8000 }], "isBossWave": false, "isMinibossWave": false, "pauseAfterMs": 5000, "showUpgradePicker": false, "survivalTimeSec": 60 },
+      { "waveNumber": 6, "enemies": [{ "enemyType": "shadow_wolf_elite", "count": 8, "spawnDelayMs": 0 }, { "enemyType": "shadow_villager_elite", "count": 6, "spawnDelayMs": 2000 }, { "enemyType": "tree_guardian", "count": 4, "spawnDelayMs": 5000 }, { "enemyType": "shadow_crow", "count": 5, "spawnDelayMs": 7000 }], "isBossWave": false, "isMinibossWave": false, "pauseAfterMs": 0, "showUpgradePicker": false, "survivalTimeSec": 60 }
+    ]
+  },
+  {
+    "id": 5,
+    "chapterId": 1,
+    "nameKey": "mission.ch1_m5.name",
+    "descriptionKey": "mission.ch1_m5.description",
+    "type": "defense",
+    "arenaType": "altar",
+    "recommendedLevel": 5,
+    "backgroundKey": "arena_altar",
+    "battleMusicKey": "chapter1_battle",
+    "tilemapKey": "tilemap_altar",
+    "requiresBlessing": false,
+    "reward": { "coins": 380, "exp": 200, "repeatMultiplier": 0.5 },
+    "defenseObject": { "nameKey": "mission.altar.object_name", "maxHp": 300 },
+    "waves": [
+      { "waveNumber": 1, "enemies": [{ "enemyType": "shadow_wolf", "count": 4, "spawnDelayMs": 0 }, { "enemyType": "shadow_villager", "count": 3, "spawnDelayMs": 3000 }], "isBossWave": false, "isMinibossWave": false, "pauseAfterMs": 6000, "showUpgradePicker": true, "survivalTimeSec": null, "dialogTrigger": "blessing_received" },
+      { "waveNumber": 2, "enemies": [{ "enemyType": "shadow_villager", "count": 5, "spawnDelayMs": 0 }, { "enemyType": "shadow_crow", "count": 3, "spawnDelayMs": 2000 }], "isBossWave": false, "isMinibossWave": false, "pauseAfterMs": 6000, "showUpgradePicker": false, "survivalTimeSec": null },
+      { "waveNumber": 3, "enemies": [{ "enemyType": "shadow_wolf", "count": 6, "spawnDelayMs": 0 }, { "enemyType": "tree_guardian", "count": 3, "spawnDelayMs": 3000 }], "isBossWave": false, "isMinibossWave": false, "pauseAfterMs": 6000, "showUpgradePicker": true, "survivalTimeSec": null },
+      { "waveNumber": 4, "enemies": [{ "enemyType": "shadow_villager", "count": 6, "spawnDelayMs": 0 }, { "enemyType": "shadow_wolf", "count": 5, "spawnDelayMs": 2000 }, { "enemyType": "tree_guardian", "count": 3, "spawnDelayMs": 5000 }], "isBossWave": false, "isMinibossWave": false, "pauseAfterMs": 6000, "showUpgradePicker": false, "survivalTimeSec": null },
+      { "waveNumber": 5, "enemies": [{ "enemyType": "shadow_wolf", "count": 7, "spawnDelayMs": 0 }, { "enemyType": "shadow_villager", "count": 6, "spawnDelayMs": 2000 }, { "enemyType": "shadow_crow", "count": 4, "spawnDelayMs": 4000 }, { "enemyType": "tree_guardian", "count": 3, "spawnDelayMs": 7000 }], "isBossWave": false, "isMinibossWave": false, "pauseAfterMs": 6000, "showUpgradePicker": true, "survivalTimeSec": null },
+      { "waveNumber": 6, "enemies": [{ "enemyType": "shadow_wolf_elite", "count": 6, "spawnDelayMs": 0 }, { "enemyType": "shadow_villager_elite", "count": 5, "spawnDelayMs": 2000 }, { "enemyType": "tree_guardian", "count": 4, "spawnDelayMs": 5000 }], "isBossWave": false, "isMinibossWave": false, "pauseAfterMs": 6000, "showUpgradePicker": false, "survivalTimeSec": null },
+      { "waveNumber": 7, "enemies": [{ "enemyType": "shadow_wolf_elite", "count": 8, "spawnDelayMs": 0 }, { "enemyType": "shadow_villager_elite", "count": 7, "spawnDelayMs": 1500 }, { "enemyType": "shadow_crow", "count": 5, "spawnDelayMs": 3000 }, { "enemyType": "tree_guardian", "count": 4, "spawnDelayMs": 6000 }], "isBossWave": false, "isMinibossWave": false, "pauseAfterMs": 0, "showUpgradePicker": false, "survivalTimeSec": null }
+    ]
+  },
+  {
+    "id": 6,
+    "chapterId": 1,
+    "nameKey": "mission.ch1_m6.name",
+    "descriptionKey": "mission.ch1_m6.description",
+    "type": "boss",
+    "arenaType": "boss_clearing",
+    "recommendedLevel": 6,
+    "backgroundKey": "arena_boss",
+    "battleMusicKey": "chapter1_boss",
+    "tilemapKey": "tilemap_boss_clearing",
+    "requiresBlessing": true,
+    "reward": { "coins": 600, "exp": 400, "repeatMultiplier": 0.5 },
+    "waves": [
+      { "waveNumber": 1, "enemies": [{ "enemyType": "shadow_wolf", "count": 3, "spawnDelayMs": 0 }], "isBossWave": true, "isMinibossWave": false, "pauseAfterMs": 0, "showUpgradePicker": false, "survivalTimeSec": null, "dialogTrigger": "boss_phase2" },
+      { "waveNumber": 2, "enemies": [], "isBossWave": true, "isMinibossWave": false, "pauseAfterMs": 0, "showUpgradePicker": false, "survivalTimeSec": null, "dialogTrigger": "boss_phase3" }
+    ]
+  }
+]

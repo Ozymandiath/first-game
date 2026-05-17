@@ -1,0 +1,11 @@
+<section class="result-page">
+  <h1>Победа</h1>
+  <div class="stats" *ngIf="lastVictory">
+    <p>Миссия: {{ lastVictory.missionId }}</p>
+    <p>Монеты: +{{ lastVictory.coinsEarned }}</p>
+    <p>Кристаллы с поля: +{{ lastVictory.crystalsCollectedDuringRun }}</p>
+    <p>Опыт: +{{ lastVictory.expEarned }}</p>
+    <p>Убито: {{ lastVictory.statistics.totalEnemiesKilled }}</p>
+  </div>
+  <button type="button" (click)="onBack()">На карту</button>
+</section>

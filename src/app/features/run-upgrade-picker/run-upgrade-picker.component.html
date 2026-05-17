@@ -1,0 +1,33 @@
+<section class="picker" *ngIf="visible">
+  <div class="picker-overlay"></div>
+  
+  <div class="picker-content">
+    <h3>{{ 'hud.choose_upgrade' | translate }}</h3>
+    
+    <div class="cards">
+      <button
+        type="button"
+        *ngFor="let option of options"
+        class="upgrade-card"
+        [class]="getRarityClass(option.data.rarity)"
+        [disabled]="option.isMaxed"
+        (click)="pick(option.id); $event.stopPropagation()"
+      >
+        <div class="card-header">
+          <span class="upgrade-name">{{ getUpgradeName(option) }}</span>
+          <span class="upgrade-rarity">{{ option.data.rarity | uppercase }}</span>
+        </div>
+        
+        <div class="card-body">
+          <p class="upgrade-description">
+            {{ getUpgradeDescription(option) }}
+          </p>
+          
+          <span class="stack-info" *ngIf="option.currentStacks > 0">
+            {{ getStackText(option) }}
+          </span>
+        </div>
+      </button>
+    </div>
+  </div>
+</section>
